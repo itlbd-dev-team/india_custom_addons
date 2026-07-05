@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (c) 2016-Present Webkul Software Pvt. Ltd. (<https://webkul.com/>) -->
+<!-- See LICENSE file for full copyright and licensing details. -->
+<!-- License URL : <https://store.webkul.com/license.html/> -->
+
+<templates id="template" xml:space="preserve">
+    <t t-name="PaymentScreen" t-inherit="point_of_sale.PaymentScreen" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('payment-buttons')]" position="inside">
+            <t t-if="env.pos.config.partial_payment">
+                <textarea id="partial_payment_description" t-on-focus="focus_in_description" t-on-blur="focus_out_description" t-on-keyup="keyup_description" placeholder="Invoice Remark" cols="" rows="" class="partial-payment-remark"></textarea>
+            </t>
+        </xpath>
+    </t>
+    <t t-name="WkPPAlertPopUp" owl="1">
+        <div class="modal-dialog">
+            <div class="popup popup-textinput" style="height: 203px !important;width: 580px !important;margin-top: 188px;">
+                <p class="title"><t t-esc=" props.title || 'Confirm ?' " /></p>
+                <p class="body"><t t-esc="  props.body || '' "/></p>
+                <div class="footer">
+                    <div class="button cancel" t-on-click="confirm">
+                        OK
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+    <t t-name="TicketScreenInherit" t-inherit="point_of_sale.TicketScreen" t-inherit-mode="extension" owl="1">
+        
+        <xpath expr="//SearchBar" position="after">
+            <div class="payment-status-filter" >
+                <select id="payment-state" t-on-change="onPaymentStateChanged">
+                    <option value="" selected="selected" id="default-selected">Payment Status...</option>
+                    <option value="unpaid">Unpaid</option>
+                    <option value="partially_paid">Partially Paid</option>
+                    <option value="paid">Paid</option>
+                </select>
+            </div>        
+        </xpath>
+        <xpath expr="//div[hasclass('orders')]//div[hasclass('header-row')]//div[hasclass('narrow')]" position="before">
+            <div class="col end" t-if="getPaymentStatus() and getPaymentStatus() != 'Paid'">Amount Due</div>             
+        </xpath>
+        <xpath expr="//div[hasclass('orders')]//div[hasclass('header-row')]//div[hasclass('narrow')]" position="before">      
+            <div class="col" t-if="getPaymentStatus()" style="justify-content: center;">Payment Status</div>       
+        </xpath>
+        <xpath expr="//div[hasclass('orders')]//div[hasclass('order-row')]//div[hasclass('narrow')]" position="before">
+            <div class="col end" t-if="getPaymentStatus() and getPaymentStatus() != 'Paid'">
+            <div t-if="env.isMobile">Amount Due</div>
+            <div><t t-esc="getAmountDue(order)"></t></div>   
+            </div>   
+            <div class="col" t-if="getPaymentStatus()">
+            <div><t t-esc="getPaymentStatus()"></t></div>   
+            </div>   
+        </xpath>
+        <xpath expr="//div[hasclass('orders')]//div[hasclass('header-row')]//div[hasclass('narrow')]" position="replace"/>
+        <xpath expr="//div[hasclass('orders')]//div[hasclass('order-row')]//div[hasclass('narrow')]" position="replace"/>
+    </t>
+</templates>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+    <data>
+        <!--Form View-->
+        <record id="pos_brand_view_form" model="ir.ui.view">
+            <field name="name">brand.info.form</field>
+            <field name="model">brand.info</field>
+            <field name="arch" type="xml">
+                <form string="Computer Brand Name">
+                    <sheet>
+                        <group>
+                            <group name="main" string="Probation length">
+                                <field name="name" class="oe_inline"/>
+                                <field name="brand_id" class="oe_inline"/>
+                                <field name="parent_id"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!--Tree View-->
+        <record id="pos_product_brand_tree" model="ir.ui.view">
+            <field name="name">brand.info.tree</field>
+            <field name="model">brand.info</field>
+            <field name="arch" type="xml">
+                <tree string="Computer Brand Tree View">
+                    <field name="name"/>
+                    <field name="brand_id"/>
+                    <field name="parent_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <!--Action View-->
+        <record id="pos_product_brand_action" model="ir.actions.act_window">
+            <field name="name">Product Brand</field>
+            <field name="res_model">brand.info</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">Create the First Brand of the Product</p>
+            </field>
+        </record>
+
+        <!--Add Menu Item-->
+        <menuitem id="menu_pos_brand" parent="point_of_sale.menu_point_config_product" action="pos_product_brand_action" sequence="7"/>
+
+    </data>
+</odoo>
+
+
