@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
+
         <record id="hr_loan_inherited" model="ir.ui.view">
             <field name="name">HR LOAN</field>
             <field name="model">hr.loan</field>
