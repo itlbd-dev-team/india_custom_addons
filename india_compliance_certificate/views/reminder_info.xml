@@ -103,9 +103,9 @@
 
 
     <menuitem id="menu_module_conf" name="Configuration"
-              parent="sl_itl_compliance_certificate.menu_root_certificate_module" sequence="10"/>
+              parent="india_compliance_certificate.menu_root_certificate_module" sequence="10"/>
 
     <menuitem id="menu_reminder_conf" name="Notification Reminder"
-              parent="sl_itl_compliance_certificate.menu_module_conf" action="action_reminder_conf" sequence="-10"/>
+              parent="india_compliance_certificate.menu_module_conf" action="action_reminder_conf" sequence="-10"/>
 
 </odoo>

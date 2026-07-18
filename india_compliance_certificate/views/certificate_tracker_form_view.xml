@@ -433,7 +433,7 @@
     <!-- Menu Items -->
     <menuitem id="menu_root_certificate_module" name="ITL Compliance and social Certification" sequence="09" web_icon="sl_itl_certificate,static/description/icon.png"/>
     <menuitem id="menu_sub_certificate" name="Search Certificate Info"
-              parent="sl_itl_compliance_certificate.menu_root_certificate_module" sequence="-10"/>
+              parent="india_compliance_certificate.menu_root_certificate_module" sequence="-10"/>
     <menuitem id="menu_sub_certificate_form" name="Certificate Info"
-              parent="sl_itl_compliance_certificate.menu_sub_certificate" action="action_certificate_view" sequence="-10"/>
+              parent="india_compliance_certificate.menu_sub_certificate" action="action_certificate_view" sequence="-10"/>
 </odoo>

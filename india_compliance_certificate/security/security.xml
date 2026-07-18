@@ -12,22 +12,22 @@
         <!-- Normal User (Base Role) -->
         <record id="group_normal_user" model="res.groups">
             <field name="name">User</field>
-            <field name="category_id" ref="sl_itl_compliance_certificate.module_category_certificate"/>
+            <field name="category_id" ref="india_compliance_certificate.module_category_certificate"/>
             <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
         </record>
 
         <!-- Team Lead (replaces User) -->
         <record id="group_certificate_team_lead" model="res.groups">
             <field name="name">Team Lead</field>
-            <field name="category_id" ref="sl_itl_compliance_certificate.module_category_certificate"/>
-            <field name="implied_ids" eval="[(4, ref('sl_itl_compliance_certificate.group_normal_user'))]"/>
+            <field name="category_id" ref="india_compliance_certificate.module_category_certificate"/>
+            <field name="implied_ids" eval="[(4, ref('india_compliance_certificate.group_normal_user'))]"/>
         </record>
 
         <!-- Admin (replaces Team Lead) -->
         <record id="group_certificate_admin" model="res.groups">
             <field name="name">Admin</field>
-            <field name="category_id" ref="sl_itl_compliance_certificate.module_category_certificate"/>
-            <field name="implied_ids" eval="[(4, ref('sl_itl_compliance_certificate.group_certificate_team_lead'))]"/>
+            <field name="category_id" ref="india_compliance_certificate.module_category_certificate"/>
+            <field name="implied_ids" eval="[(4, ref('india_compliance_certificate.group_certificate_team_lead'))]"/>
         </record>
 
 

@@ -196,7 +196,7 @@ class ItlCertificationsInfo(models.Model):
     def send_certificate_expiry_reminder_email(self):
         """Send certificate expiry reminder email to all responsible users and functional team members."""
         try:
-            template = self.env.ref('sl_itl_compliance_certificate.template_certificate_expiry_reminder')
+            template = self.env.ref('india_compliance_certificate.template_certificate_expiry_reminder')
         except ValueError:
             raise UserError(_("Mail template 'template_certificate_expiry_reminder' not found. Please check the XML ID."))
 

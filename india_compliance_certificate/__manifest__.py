@@ -5,7 +5,7 @@
 ################################################################################
 
 {
-    'name': "ITL SL Compliance & Certificate Module",
+    'name': "India ITl Compliance & Certificate Module",
     'version': '16.0.1.0',
     'live_test_url': '',
     'summary': """This module assists in Tracking and mail notification for certificate expiry date""",

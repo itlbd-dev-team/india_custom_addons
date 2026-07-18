@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_itl_certificate_info_user,certificate.user,model_itl_certificate_info,india_compliance_certificate.group_normal_user,1,0,1,0
+access_itl_certificate_info_team_lead,certificate.team.lead,model_itl_certificate_info,india_compliance_certificate.group_certificate_team_lead,1,1,1,0
+access_itl_certificate_info_admin,certificate.admin,model_itl_certificate_info,india_compliance_certificate.group_certificate_admin,1,1,1,1
+
+access_reminder_conf,reminder.team.lead,model_reminder_conf,india_compliance_certificate.group_certificate_team_lead,1,1,1,0
+access_reminder_conf_admin,reminder.admin,model_reminder_conf,india_compliance_certificate.group_certificate_admin,1,1,1,1
+
+
+access_license_issue_date,license_issue_date,model_license_issue_date,base.group_user,1,1,1,1
+access_increment_trackers,increment_trackers,model_increment_trackers,base.group_user,1,1,1,1
+access_year_conf,year.conf,model_year_conf,base.group_user,1,1,1,1
