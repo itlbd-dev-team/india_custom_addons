@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+
+        <record id="template_certificate_expiry_reminder" model="mail.template">
+            <field name="name">Certificate Expiry Reminder (15 Days)</field>
+            <field name="model_id" ref="model_itl_certificate_info"/>
+            <field name="email_from">itlpvtltd4@gmail.com</field>
+            <field name="body_html" type="html">
+                <div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333333;">
+                    <!-- Header -->
+                    <div style="background-color: #ff9800; padding: 20px; text-align: center; border-radius: 5px 5px 0 0;">
+                        <h1 style="color: white; margin: 0; font-size: 20px;">Certificate Expiry Notification -
+                            <span t-esc="object.name"/>
+                        </h1>
+                    </div>
+
+                    <!-- Content -->
+                    <div style="padding: 25px; background-color: #f9f9f9; border: 1px solid #e1e1e1; border-top: none;">
+                        <p style="margin-top: 0;">Dear Team,</p>
+
+                        <p>This is to notify you that the following certificate is expiring in
+                            <strong>
+                                <span t-esc="object.day_remaining"/>
+                                days
+                            </strong>
+                            and requires your attention:
+                        </p>
+
+                        <div style="background-color: white; border: 1px solid #e1e1e1; border-radius: 5px; padding: 15px; margin: 20px 0;">
+                            <ul style="list-style-type: none; padding-left: 0; margin: 0;">
+                                <li style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">
+                                    <strong style="display: inline-block; width: 150px;">Certificate/License Name:
+                                    </strong>
+                                    <span t-esc="object.name"/>
+                                </li>
+                                <li style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">
+                                    <strong style="display: inline-block; width: 150px;">Certificate Number:</strong>
+                                    <span t-esc="object.certificate_no or 'N/A'"/>
+                                </li>
+                                <li style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">
+                                    <strong style="display: inline-block; width: 150px;">License Number:</strong>
+                                    <span t-esc="object.license_no or 'N/A'"/>
+                                </li>
+                                <li style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">
+                                    <strong style="display: inline-block; width: 150px;">Expiration Date:</strong>
+                                    <span t-esc="object.certificate_valid_date"/>
+                                </li>
+                                <li style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">
+                                    <strong style="display: inline-block; width: 150px;">Status:</strong>
+                                    <span style="color: #ff9800; font-weight: bold;" t-esc="object.cte_status"/>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div style="text-align: center; margin: 25px 0;">
+                            <!-- FIXED: Use object method instead of request -->
+                            <t t-set="base_url" t-value="object.get_base_url()"/>
+                            <t t-set="public_url" t-value="base_url.replace('10.0.5.51', '103.23.41.101')"/>
+
+                            <a t-attf-href="{{ public_url }}/web#id={{ object.id }}&amp;model=itl.certificate.info&amp;view_type=form"
+                               style="display: inline-block; color: white; text-decoration: none; padding: 12px 25px; background-color: #11094c; border-radius: 5px; font-weight: bold;">
+                                View Certificate Details
+                            </a>
+                        </div>
+
+                        <p style="margin-bottom: 0;">Please take immediate action to renew or update this certificate
+                            before it expires.
+                        </p>
+                    </div>
+
+                    <!-- Footer -->
+                    <div style="background-color: #f1f1f1; padding: 15px; text-align: center; border-radius: 0 0 5px 5px; font-size: 12px;">
+                        <p style="margin: 0;">
+                            <strong>Best regards,</strong>
+                            <br/>
+                            <span style="color: #11094c;">ITL Bangladesh Pvt. Ltd.</span>
+                        </p>
+                    </div>
+                </div>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ===================== -->
+    <!-- TREE VIEW -->
+    <!-- ===================== -->
+    <record id="view_reminder_conf_tree" model="ir.ui.view">
+        <field name="name">reminder.conf.tree</field>
+        <field name="model">reminder.conf</field>
+        <field name="arch" type="xml">
+            <tree string="Reminder Configuration">
+                <field name="name" string="Reminder Days"/>
+                <field name="created_by" string="Created By"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ===================== -->
+    <!-- SEARCH VIEW -->
+    <!-- ===================== -->
+    <record id="view_reminder_conf_search" model="ir.ui.view">
+        <field name="name">reminder.conf.search</field>
+        <field name="model">reminder.conf</field>
+        <field name="arch" type="xml">
+            <search string="Search Reminder Configuration">
+                <field name="name" string="Reminder Days"/>
+                <field name="created_by" string="Created By"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- ===================== -->
+    <!-- KANBAN VIEW -->
+    <!-- ===================== -->
+    <record id="view_reminder_conf_kanban" model="ir.ui.view">
+        <field name="name">reminder.conf.kanban</field>
+        <field name="model">reminder.conf</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="created_by"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_kanban_record">
+                                <div class="o_kanban_record_title">
+                                    <field name="name"/>
+                                    Days
+                                    <field name="name"/>
+                                    Days
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <field name="created_by" widget="many2one_avatar_user"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ===================== -->
+    <!-- FORM VIEW -->
+    <!-- ===================== -->
+    <record id="view_reminder_conf_form" model="ir.ui.view">
+        <field name="name">reminder.conf.form</field>
+        <field name="model">reminder.conf</field>
+        <field name="arch" type="xml">
+            <form string="Reminder Configuration">
+                <sheet>
+
+                    <group col="2">
+                        <group>
+                            <field name="reminder_days"/>
+                            <field name="name" placeholder="e.g. Certificate Expiry Reminder"/>
+                        </group>
+
+                        <group>
+                            <field name="created_by" readonly="1"/>
+                        </group>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ===================== -->
+    <!-- ACTION -->
+    <!-- ===================== -->
+    <record id="action_reminder_conf" model="ir.actions.act_window">
+        <field name="name">Reminder Configuration</field>
+        <field name="res_model">reminder.conf</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Configure reminder days for certificate tracking
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Item -->
+
+
+    <menuitem id="menu_module_conf" name="Configuration"
+              parent="sl_itl_compliance_certificate.menu_root_certificate_module" sequence="10"/>
+
+    <menuitem id="menu_reminder_conf" name="Notification Reminder"
+              parent="sl_itl_compliance_certificate.menu_module_conf" action="action_reminder_conf" sequence="-10"/>
+
+</odoo>

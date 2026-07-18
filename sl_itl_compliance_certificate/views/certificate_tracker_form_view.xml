@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="itl_certificate_form_views" model="ir.ui.view">
+        <field name="name">itl.certificate.info.form</field>
+        <field name="model">itl.certificate.info</field>
+        <field name="arch" type="xml">
+            <form string="Audit and Certification Renewal Plan 2025">
+                <header>
+                    <button name="send_certificate_expiry_reminder_email"
+                            string="Send Notification"
+                            type="object"
+                            class="btn-secondary"
+                            icon="fa-paper-plane" invisible="1"/>
+
+                    <field name="cte_status"
+                           widget="statusbar"
+                           options="{'color': {'confirmed': 'green', 'cancelled': 'red','pending': 'yellow','paid': 'blue'}}"/>
+                </header>
+                <sheet>
+                    <!-- On Track -->
+                    <widget name="web_ribbon"
+                            title="On Track"
+                            bg_color="bg-info"
+                            attrs="{'invisible': [('cte_status', '!=', 'on_track')]}"/>
+
+                    <!-- Complete -->
+                    <widget name="web_ribbon"
+                            title="Complete"
+                            bg_color="bg-success"
+                            attrs="{'invisible': [('cte_status', '!=', 'complete')]}"/>
+
+                    <!-- Delay -->
+                    <widget name="web_ribbon"
+                            title="Delay"
+                            bg_color="bg-danger"
+                            attrs="{'invisible': [('cte_status', '!=', 'delay')]}"/>
+
+                    <!-- Future -->
+                    <widget name="web_ribbon"
+                            title="Future"
+                            bg_color="bg-warning"
+                            attrs="{'invisible': [('cte_status', '!=', 'future')]}"/>
+
+                    <br/>
+                    <div class="d-flex justify-content-center align-items-center mt16 mb16 p-4 bg-info-light rounded border border-info">
+                        <i class="fa fa-calendar-check-o text-info me-3 fs-4">.</i>
+                        <label class="fw-bold text-dark o_form_label mb-0 me-4 fs-5" for="day_remaining">
+                            Remaining Days
+                        </label>
+                        <div class="o_field_widget">
+                            <field name="day_remaining" class="fw-bold fs-3 text-primary"/>
+                        </div>
+                    </div>
+
+                    <group>
+
+                        <group>
+                            <!--                            <field name="cte_status_color"/>-->
+                            <field name="name" placeholder="Input the Certificate No"/>
+
+                            <field name="audit_standard" placeholder="Enter Audit Standard"/>
+                            <field name="audit_types" placeholder="Select Audit Types"/>
+                            <field name="certificate_no" placeholder="Enter Certificate No"/>
+                            <field name="license_no" placeholder="Enter Certificate No"/>
+                            <field name="certificate_body" placeholder="Enter Certificate Body"/>
+                        </group>
+                        <group>
+                            <!--                            <field name="next_reminder_date" placeholder="Enter Date"/>-->
+                            <field name="certificate_valid_date" placeholder="Enter Certificate Valid Date"/>
+                            <!--                            <field name="certificate_valid_due_date" placeholder="Enter Certificate Due Date"/>-->
+                            <field name="certificate_last_audit_date" placeholder="Enter Certificate Last Audit Date"/>
+                            <field name="certificate_next_audit_date" placeholder="Enter Certificate Next Date"/>
+                            <field name="frequency" placeholder="Select Certificate Frequency"/>
+                            <field name="due_days" placeholder="Due Days"/>
+
+                            <!--                            <field name="day_overdue" placeholder="Input Day Remaining"/>-->
+
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="responsible_user" placeholder="Select Certificate Responsible User"
+                                   widget="many2many_tags"/>
+                            <field name="functional_team_member" placeholder="Select Functon Team Member"
+                                   widget="many2many_tags"/>
+
+                        </group>
+                        <group>
+                            <field name="cte_status" placeholder="Select Certificate Current cte_status"/>
+
+                            <field name="reminder_days" placeholder="Input Notification Reminder Days"/>
+                            <field name="next_reminder_date" placeholder="Reminder Date"/>
+                            <field name="remarks" placeholder="Enter Certificate Remarks"/>
+
+                        </group>
+
+                    </group>
+                    <notebook>
+                        <page string="Certificate Routing">
+
+                            <group>
+                                <field name="routing_stage" widget="statusbar"
+                                       cte_statusbar_visible="draft,processing,submitted,renewed"
+                                       cte_statusbar_colors="draft:orange;processing:blue;submitted:purple;renewed:green"/>
+
+                                <field name="routing_progress" widget="progressbar" options="{'max_value': 100}"/>
+
+                            </group>
+
+                            <group>
+
+                                <group>
+                                    <field name="routing_stage" placeholder="Select Certificate Update"/>
+                                </group>
+                            </group>
+
+                        </page>
+                        <page string="Additional Information">
+                            <group>
+                                <group>
+                                    <field name="attachment_ids" placeholder="Select Your Attached File" widget="many2many_binary"/>
+                                </group>
+                                <group></group>
+                            </group>
+                            <br/>
+                            <br/>
+                            <br/>
+                            <field name="date_tracker_line_id" nolabel="1">
+                                <tree style="margin-top:10px;" editable="bottom">
+                                    <field name="issue_date"/>
+                                    <field name="renew_date"/>
+                                </tree>
+                            </field>
+                            <br/>
+                            <field name="license_renew_pay_line_id" nolabel="1">
+                                <tree style="margin-top:10px;" editable="bottom">
+                                    <field name="increment"/>
+                                    <field name="percentage"/>
+                                    <field name="year"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+
+                    <group>
+
+                        <group>
+
+                        </group>
+
+                        <group class="oe_subtotal_footer oe_right">
+                            <field name="cft_budget" widget="monetary"/>
+                            <field name="actual_expense" widget="monetary"/>
+                            <field name="remaining_bal" widget="monetary"/>
+
+                        </group>
+
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- =========================
+         TREE (LIST) VIEW
+    ========================== -->
+    <record id="itl_certificate_tree_view" model="ir.ui.view">
+        <field name="name">itl.certificate.info.tree</field>
+        <field name="model">itl.certificate.info</field>
+
+        <field name="arch" type="xml">
+            <tree
+                    decoration-info="cte_status == 'on_track'"
+                    decoration-success="cte_status == 'complete'"
+                    decoration-danger="cte_status == 'delay'"
+                    decoration-muted="cte_status == 'future'"
+                    string="View name"
+            >
+
+                <field name="name"/>
+                <field name="audit_standard"/>
+                <field name="audit_types"/>
+                <field name="certificate_no"/>
+                <field name="license_no"/>
+                <field name="due_days"/>
+                <field name="day_remaining" options='{"fg_color": "red"}'/>
+                <!--                <field name="reminder_days_input"/>-->
+                <field name="next_reminder_date"/>
+
+                <!-- Routing Stage badge -->
+                <field name="routing_stage"
+                       widget="badge"
+                       decoration-muted="routing_stage == 'draft'"
+                       decoration-primary="routing_stage == 'processing'"
+                       decoration-info="routing_stage == 'submitted'"
+                       decoration-success="routing_stage == 'renewed'"
+                />
+
+                <field name="routing_progress"/>
+
+                <field name="responsible_user" widget="many2many_tags"/>
+                <field name="functional_team_member" widget="many2many_tags"/>
+
+                <!-- cte_status badge -->
+                <field name="cte_status"
+                       widget="badge"
+                       decoration-info="cte_status == 'on_track'"
+                       decoration-success="cte_status == 'complete'"
+                       decoration-danger="cte_status == 'delay'"
+                       decoration-warning="cte_status == 'future'"
+                />
+
+            </tree>
+        </field>
+    </record>
+
+    <record id="itl_certificate_kanban_view" model="ir.ui.view">
+        <field name="name">itl.certificate.info.kanban</field>
+        <field name="model">itl.certificate.info</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="cte_status">
+                <field name="name"/>
+                <field name="audit_standard"/>
+                <field name="audit_types"/>
+                <field name="certificate_no"/>
+                <field name="license_no"/>
+                <field name="due_days"/>
+                <field name="day_remaining"/>
+                <field name="next_reminder_date"/>
+                <field name="routing_stage"/>
+                <field name="routing_progress"/>
+                <field name="cte_status"/>
+
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record" role="listitem">
+                            <!-- Header Section with Fixed Layout -->
+                            <div class="o_kanban_record_header">
+                                <div class="d-flex justify-content-between align-items-start mb-2"
+                                     style="min-height: 40px;">
+                                    <!-- Certificate Name with Wrapping -->
+                                    <strong class="o_kanban_record_title me-2"
+                                            style="flex: 1; min-width: 0; word-wrap: break-word; overflow-wrap: break-word;">
+                                        <field name="name" class="text-truncate-2"
+                                               style="display: block; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis;"/>
+                                    </strong>
+                                    <!-- Fixed Status Badge Position -->
+                                    <div style="flex-shrink: 0; min-width: 80px; text-align: right;">
+                                        <field name="cte_status" widget="badge"
+                                               decoration-info="cte_status == 'on_track'"
+                                               decoration-success="cte_status == 'complete'"
+                                               decoration-danger="cte_status == 'delay'"
+                                               decoration-warning="cte_status == 'future'"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Main Content -->
+                            <div class="o_kanban_record_body">
+                                <!-- Certificate Details -->
+                                <div class="mb-2">
+                                    <small class="text-muted">Certificate #</small>
+                                    <div class="fw-bold">
+                                        <field name="certificate_no"/>
+                                    </div>
+                                </div>
+
+                                <!-- Audit Information -->
+                                <div class="mb-2">
+                                    <small class="text-muted">Standard</small>
+                                    <div class="fw-bold">
+                                        <field name="audit_standard"/>
+                                    </div>
+                                </div>
+
+                                <div class="mb-2">
+                                    <small class="text-muted">Audit Type</small>
+                                    <div>
+                                        <field name="audit_types"/>
+                                    </div>
+                                </div>
+
+                                <!-- Progress & Stage -->
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <div>
+                                        <small class="text-muted">Progress</small>
+                                        <div class="fw-bold">
+                                            <field name="routing_progress"/>%
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <field name="routing_stage" widget="badge"/>
+                                    </div>
+                                </div>
+
+                                <!-- Days Remaining - Multiple t-if statements -->
+                                <t t-if="record.day_remaining.raw_value &lt;= 40">
+                                    <div class="rounded p-2 mb-2 text-center bg-success-light">
+                                        <small class="text-muted">
+                                            <strong>DAYS REMAINING</strong>
+                                        </small>
+                                        <div class="fw-bold fs-5 text-success">
+                                            <field name="day_remaining"/>
+                                        </div>
+                                    </div>
+                                </t>
+                                <t t-elif="record.day_remaining.raw_value &lt;= 80">
+                                    <div class="rounded p-2 mb-2 text-center bg-warning-light">
+                                        <small class="text-muted">
+                                            <strong>DAYS REMAINING</strong>
+                                        </small>
+                                        <div class="fw-bold fs-5 text-warning">
+                                            <field name="day_remaining"/>
+                                        </div>
+                                    </div>
+                                </t>
+                                <t t-elif="record.day_remaining.raw_value &lt;= 120">
+                                    <div class="rounded p-2 mb-2 text-center bg-danger-light">
+                                        <small class="text-muted">
+                                            <strong>DAYS REMAINING</strong>
+                                        </small>
+                                        <div class="fw-bold fs-5 text-danger">
+                                            <field name="day_remaining"/>
+                                        </div>
+                                    </div>
+                                </t>
+                                <t t-else="">
+                                    <div class="rounded p-2 mb-2 text-center bg-secondary-light">
+                                        <small class="text-muted">
+                                            <strong>DAYS REMAINING</strong>
+                                        </small>
+                                        <div class="fw-bold fs-5 text-success">
+                                            <field name="day_remaining"/>
+                                        </div>
+                                    </div>
+                                </t>
+
+                                <!-- Due Date -->
+                                <div class="mb-2">
+                                    <small class="text-muted">Due Days</small>
+                                    <div class="fw-bold">
+                                        <field name="due_days"/>
+                                    </div>
+                                </div>
+
+                                <!-- Next Reminder -->
+                                <div class="mb-2">
+                                    <small class="text-muted">Next Reminder</small>
+                                    <div>
+                                        <field name="next_reminder_date"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+    <!-- =========================
+         SEARCH VIEW
+    ========================== -->
+    <record id="itl_certificate_search_view" model="ir.ui.view">
+        <field name="name">itl.certificate.info.search</field>
+        <field name="model">itl.certificate.info</field>
+        <field name="arch" type="xml">
+            <search string="Search Certificates">
+                <field name="name"/>
+                <field name="audit_standard"/>
+                <field name="audit_types"/>
+                <field name="due_days"/>
+                <field name="day_remaining"/>
+                <field name="next_reminder_date"/>
+                <field name="routing_stage"/>
+                <field name="responsible_user"/>
+
+                <!-- cte_status Filtering -->
+                <filter string="On Track" name="on_track" domain="[('cte_status','=','on_track')]"/>
+                <filter string="Complete" name="complete" domain="[('cte_status','=','complete')]"/>
+                <filter string="Delay" name="delay" domain="[('cte_status','=','delay')]"/>
+                <filter string="Future" name="future" domain="[('cte_status','=','future')]"/>
+
+                <!-- Group By -->
+                <group expand="1" string="Group By">
+                    <filter string="Audit Type" name="group_audit_type" context="{'group_by':'audit_types'}"/>
+                    <filter string="cte_status" name="group_cte_status" context="{'group_by':'cte_status'}"/>
+                    <filter string="Responsible User" name="group_user" context="{'group_by':'responsible_user'}"/>
+                </group>
+            </search>
+
+        </field>
+    </record>
+
+    <!-- =========================
+         PIVOT VIEW
+    ========================== -->
+    <record id="itl_certificate_pivot_view" model="ir.ui.view">
+        <field name="name">itl.certificate.info.pivot</field>
+        <field name="model">itl.certificate.info</field>
+        <field name="arch" type="xml">
+            <pivot string="Certificate Information">
+                <!-- ✅ Use a numeric measure -->
+                <field name="day_remaining" type="measure"/>
+
+                <!-- You can group by date or cte_status -->
+                <field name="cte_status" type="row"/>
+                <field name="audit_standard" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+
+    <!-- =========================
+         ACTION & MENU
+    ========================== -->
+    <record id="action_certificate_view" model="ir.actions.act_window">
+        <field name="name">ITL Certificate Information</field>
+        <field name="res_model">itl.certificate.info</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">kanban,tree,form,pivot</field>
+    </record>
+
+
+    <!-- Menu Items -->
+    <menuitem id="menu_root_certificate_module" name="ITL Compliance and social Certification" sequence="09" web_icon="sl_itl_certificate,static/description/icon.png"/>
+    <menuitem id="menu_sub_certificate" name="Search Certificate Info"
+              parent="sl_itl_compliance_certificate.menu_root_certificate_module" sequence="-10"/>
+    <menuitem id="menu_sub_certificate_form" name="Certificate Info"
+              parent="sl_itl_compliance_certificate.menu_sub_certificate" action="action_certificate_view" sequence="-10"/>
+</odoo>
