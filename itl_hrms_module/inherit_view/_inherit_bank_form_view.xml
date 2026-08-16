@@ -1,0 +1,23 @@
+<odoo>
+    <data>
+
+        <record id="customs_bank_inherit_form_view" model="ir.ui.view">
+            <field name="name">res.bank.inherit.form</field>
+            <field name="model">res.bank</field>
+            <field name="inherit_id" ref="base.view_res_bank_form"/>
+            <field name="arch" type="xml">
+                <!-- Insert fields after product_tag_ids -->
+                <xpath expr="//field[@name='phone']" position="before">
+                    <field name="issuing_branch" placeholder="Bank Issuing Branch"/>
+                    <field name="swift_bank_code" placeholder="Bank Swift Code"/>
+<!--                    <field name="routing_no" placeholder="Bank Bin No."/>-->
+<!--                    <field name="bank_tin_no" placeholder="Bank Tin No."/>-->
+<!--                    <field name="bank_branch_ids" placeholder="Bank Branch"  widget="many2many_tags"/>-->
+<!--                    <field name="bank_address_ids" placeholder="Bank Address"  widget="many2many_tags"/>-->
+
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

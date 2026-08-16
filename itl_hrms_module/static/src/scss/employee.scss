@@ -1,0 +1,21 @@
+.o_employee_id_highlight {
+    display: inline-block;
+    background-color: #d1ecf1;       /* ← slight blue background */
+    border: 1px solid #b9e3ea;       /* ← blue border */
+    border-radius: 5px;
+    padding: 4px 12px;
+}
+
+.o_employee_id_highlight input,
+.o_employee_id_highlight span,
+.o_employee_id_highlight .o_field_widget input,
+.o_employee_id_highlight .o_field_widget span {
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: #0e616e !important;       /* ← Bootstrap info blue */
+    letter-spacing: 1px !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}

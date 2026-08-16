@@ -1,0 +1,679 @@
+<odoo>
+
+    <!--    Employee ID show top-->
+    <record id="view_employee_form_employee_id_highlight"
+            model="ir.ui.view">
+        <field name="name">hr.employee.form.employee.id.highlight</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='mobile_phone']" position="before">
+
+                <label for="employee_id"
+                       string="Employee ID"
+                       class="fw-bold text-info"/>
+
+                <div class="d-inline-block px-3 py-1 rounded mb-2"
+                     style="background-color:#d1ecf1;; border:1px solid #b9e3ea;">
+                    <field name="employee_id"
+                           nolabel="1"
+                           readonly="0"
+                           style="
+                           font-size: 22px !important;
+                           font-weight: 700 !important;
+                           color: #0e616e !important;
+                           letter-spacing: 1px;
+                           border: none !important;
+                           background: transparent !important;
+                           box-shadow: none !important;
+                           padding: 0 !important;
+                       "/>
+                </div>
+
+            </xpath>
+
+        </field>
+    </record>
+    <!--    Work Information-->
+    <record id="view_employee_form_inherit_custom" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.custom</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='work_location_id']/ancestor::group[1]"
+                   position="attributes">
+                <attribute name="string">Official Information</attribute>
+            </xpath>
+            <xpath expr="//field[@name='address_id']" position="before">
+
+                <field name="empl_types" placeholder="e.g. Probation, Permanent"/>
+                <field name="date_of_joining" placeholder="DD/MM/YYYY"/>
+                <field name="date_of_confirm" placeholder="DD/MM/YYYY"/>
+                <field name="date_of_separation" placeholder="DD/MM/YYYY"/>
+                <field name="section" placeholder="Choose Section"/>
+                <field name="shift_name" placeholder="Morning / Evening / Night"/>
+                <field name="shift_effective_date" placeholder="DD/MM/YYYY"/>
+                <field name="employee_grade" placeholder="e.g. G-5"/>
+                <field name="cost_center" placeholder="e.g. CC-001"/>
+                <field name="head_type" placeholder="Direct or Indirect"/>
+                <field name="employee_category" placeholder="Staff or Worker"/>
+                <field name="functional_reporting_person" placeholder="Select Employee"/>
+                <field name="main_reporting_person" placeholder="Select Employee"/>
+
+            </xpath>
+
+        </field>
+    </record>
+
+    <!--    Personal Information-->
+    <record id="view_employee_form_private_info_inherit" model="ir.ui.view">
+        <field name="name">hr.employee.private.information.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//page[@name='personal_information']/group" position="inside">
+
+                <!-- Personal Information -->
+                <group string="Personal Information">
+                    <field name="father_name"/>
+                    <field name="mother_name"/>
+                    <field name="height"/>
+                    <field name="blood_group"/>
+                    <field name="religion"/>
+                </group>
+
+                <!-- Present Address -->
+                <group string="Present Address">
+                    <field name="present_address"/>
+                    <field name="present_post_office"/>
+                    <field name="present_postal_code"/>
+                    <field name="present_upzilla"/>
+                    <field name="present_zilla"/>
+                    <field name="present_division"/>
+                    <field name="present_country"/>
+                </group>
+
+                <!-- Permanent Address -->
+                <group string="Permanent Address">
+                    <field name="is_same_present_permanent_address"
+                           string="Same as Present Address"/>
+
+                    <field name="permanent_address"
+                           attrs="{'readonly': [('is_same_present_permanent_address', '=', True)]}"/>
+                    <field name="permanent_post_office"
+                           attrs="{'readonly': [('is_same_present_permanent_address', '=', True)]}"/>
+                    <field name="permanent_postal_code"
+                           attrs="{'readonly': [('is_same_present_permanent_address', '=', True)]}"/>
+                    <field name="permanent_upzilla"
+                           attrs="{'readonly': [('is_same_present_permanent_address', '=', True)]}"/>
+                    <field name="permanent_zilla"
+                           attrs="{'readonly': [('is_same_present_permanent_address', '=', True)]}"/>
+                    <field name="permanent_division"
+                           attrs="{'readonly': [('is_same_present_permanent_address', '=', True)]}"/>
+                    <field name="permanent_country"
+                           attrs="{'readonly': [('is_same_present_permanent_address', '=', True)]}"/>
+                </group>
+
+                <!-- Identification -->
+                <group string="Identification Information">
+                    <field name="tin_certificate_no"/>
+                    <field name="birth_registration_no"/>
+                    <field name="employee_signature" widget="image"/>
+                </group>
+
+            </xpath>
+
+        </field>
+    </record>
+
+
+    <!--    Education-->
+    <record id="view_employee_form_education_inherit" model="ir.ui.view">
+        <field name="name">hr.employee.form.education.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//page[@name='personal_information']" position="after">
+
+                <page name="education_information"
+                      string="Education">
+
+                    <field name="education_line_ids">
+
+                        <tree editable="bottom">
+                            <field name="exam_name"/>
+                            <field name="board"/>
+                            <field name="institute_name"/>
+                            <field name="passing_year"/>
+                            <field name="major_group"/>
+                            <field name="result_type"/>
+                            <field name="cgpa"/>
+                            <field name="certificate_no"/>
+                        </tree>
+
+                        <form>
+                            <group>
+                                <group>
+                                    <field name="exam_name"/>
+                                    <field name="board"/>
+                                    <field name="institute_name"/>
+                                    <field name="passing_year"/>
+                                </group>
+
+                                <group>
+                                    <field name="major_group"/>
+                                    <field name="result_type"/>
+                                    <field name="cgpa"/>
+                                    <field name="certificate_no"/>
+                                </group>
+                            </group>
+                        </form>
+
+                    </field>
+
+                </page>
+
+            </xpath>
+
+        </field>
+    </record>
+
+
+    <!--    Professional Certification-->
+    <record id="view_employee_form_professional_certification_inherit"
+            model="ir.ui.view">
+        <field name="name">
+            hr.employee.form.professional.certification.inherit
+        </field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//page[@name='education_information']"
+                   position="after">
+
+                <page name="professional_certification_information"
+                      string="Professional Certification">
+
+                    <field name="professional_certification_line_ids">
+
+                        <tree editable="bottom">
+                            <field name="certification_name"/>
+                            <field name="institute_name"/>
+                            <field name="duration"/>
+                        </tree>
+
+                        <form>
+                            <group>
+                                <group>
+                                    <field name="certification_name"/>
+                                    <field name="institute_name"/>
+                                    <field name="duration"/>
+                                </group>
+                            </group>
+                        </form>
+
+                    </field>
+
+                </page>
+
+            </xpath>
+
+        </field>
+    </record>
+
+    <!--    Language Section-->
+    <record id="view_employee_form_language_proficiency_inherit"
+            model="ir.ui.view">
+        <field name="name">
+            hr.employee.form.language.proficiency.inherit
+        </field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//page[@name='professional_certification_information']"
+                   position="after">
+
+                <page name="language_proficiency_information"
+                      string="Language Proficiency">
+
+                    <field name="language_proficiency_line_ids">
+
+                        <tree editable="bottom">
+
+                            <field name="language"/>
+                            <field name="writing"/>
+                            <field name="reading"/>
+                            <field name="speaking"/>
+                            <field name="listening"/>
+                            <field name="mother_language" string="Mother Language"/>
+                        </tree>
+
+                        <form>
+                            <group>
+                                <group>
+                                    <field name="mother_language"/>
+                                    <field name="language"/>
+                                </group>
+
+                                <group>
+                                    <field name="writing"/>
+                                    <field name="reading"/>
+                                    <field name="speaking"/>
+                                    <field name="listening"/>
+                                </group>
+                            </group>
+                        </form>
+
+                    </field>
+
+                </page>
+
+            </xpath>
+
+        </field>
+    </record>
+
+    <!--    Emergency Contact-->
+
+    <record id="view_employee_form_emergency_info_inherit"
+            model="ir.ui.view">
+        <field name="name">hr.employee.form.emergency.info.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//separator[@name='emergency']"
+                   position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='emergency_contact']"
+                   position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='emergency_phone']"
+                   position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+
+    <!--    Nomination Information-->
+    <record id="view_employee_form_nomination_history_inherit"
+            model="ir.ui.view">
+        <field name="name">
+            hr.employee.form.nomination.history.inherit
+        </field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//page[@name='language_proficiency_information']"
+                   position="after">
+
+                <page name="nomination_history_information"
+                      string="Nomination/Emergency/Family Contact">
+
+                    <field name="nomination_line_ids">
+
+                        <tree editable="bottom">
+                            <field name="types"/>
+                            <field name="entitlement_name"/>
+                            <field name="nominee_name"/>
+                            <field name="percentage_share"/>
+                            <field name="date_of_birth"/>
+                            <field name="relation_with_nominee"/>
+                            <field name="nid_no"/>
+                            <field name="mobile_number"/>
+                            <field name="email"/>
+                        </tree>
+
+                        <form string="Nomination History">
+                            <group>
+                                <group>
+                                    <field name="entitlement_name"/>
+                                    <field name="nominee_name"/>
+                                    <field name="percentage_share"/>
+                                    <field name="date_of_birth"/>
+                                    <field name="relation_with_nominee"/>
+                                </group>
+
+                                <group>
+                                    <field name="nid_no"/>
+                                    <field name="mobile_number"/>
+                                    <field name="email"/>
+                                </group>
+                            </group>
+
+                            <group>
+                                <field name="present_address"/>
+                                <field name="permanent_address"/>
+                            </group>
+                        </form>
+
+                    </field>
+
+                </page>
+
+            </xpath>
+
+        </field>
+    </record>
+
+    <!--    Children Information-->
+    <record id="view_employee_form_children_inherit"
+            model="ir.ui.view">
+        <field name="name">hr.employee.form.children.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//page[@name='nomination_history_information']"
+                   position="after">
+
+                <page name="children_information"
+                      string="Children">
+
+                    <field name="children_line_ids">
+
+                        <tree editable="bottom">
+                            <field name="child_name"/>
+                            <field name="child_dob"/>
+                            <field name="gender"/>
+                        </tree>
+
+                        <form string="Child Information">
+                            <group>
+                                <field name="child_name"/>
+                                <field name="child_dob"/>
+                                <field name="gender"/>
+                            </group>
+                        </form>
+
+                    </field>
+
+                </page>
+
+            </xpath>
+
+        </field>
+    </record>
+
+
+    <!--    References of Employee-->
+    <record id="view_employee_form_reference_inherit"
+            model="ir.ui.view">
+        <field name="name">hr.employee.form.reference.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//page[@name='children_information']"
+                   position="after">
+
+                <page name="reference_information"
+                      string="References">
+
+                    <field name="reference_line_ids">
+
+                        <tree editable="bottom">
+                            <field name="reference_name"/>
+                            <field name="reference_organization"/>
+                            <field name="designation"/>
+                            <field name="reference_contact_no"/>
+                            <field name="reference_email"/>
+                            <field name="reference_relation"/>
+                        </tree>
+
+                        <form string="Reference Information">
+                            <group>
+                                <group>
+                                    <field name="reference_name"/>
+                                    <field name="reference_organization"/>
+                                    <field name="designation"/>
+                                </group>
+
+                                <group>
+                                    <field name="reference_contact_no"/>
+                                    <field name="reference_email"/>
+                                    <field name="reference_relation"/>
+                                </group>
+                            </group>
+                        </form>
+
+                    </field>
+
+                </page>
+
+            </xpath>
+
+        </field>
+    </record>
+
+    <!--    Promotion History-->
+    <record id="view_employee_form_promotion_history_inherit"
+            model="ir.ui.view">
+        <field name="name">hr.employee.form.promotion.history.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//page[@name='reference_information']"
+                   position="after">
+
+                <page name="promotion_history_information"
+                      string="Employment / Promotion History">
+
+                    <field name="promotion_history_line_ids">
+
+                        <tree editable="bottom">
+                            <field name="promotion_type"/>
+                            <field name="effective_date"/>
+                            <field name="pre_designation_id"/>
+                            <field name="post_designation_id"/>
+                            <field name="pre_department_id"/>
+                            <field name="post_department_id"/>
+                        </tree>
+
+                        <form string="Promotion History">
+                            <group>
+                                <group>
+                                    <field name="promotion_type"/>
+                                    <field name="effective_date"/>
+                                </group>
+
+                                <group>
+                                    <field name="pre_designation_id"/>
+                                    <field name="post_designation_id"/>
+                                </group>
+                            </group>
+
+                            <group>
+                                <group>
+                                    <field name="pre_department_id"/>
+                                </group>
+
+                                <group>
+                                    <field name="post_department_id"/>
+                                </group>
+                            </group>
+                        </form>
+
+                    </field>
+
+                </page>
+
+            </xpath>
+
+        </field>
+    </record>
+
+    <!--    Increment History-->
+    <record id="view_employee_form_increment_history_inherit"
+            model="ir.ui.view">
+        <field name="name">hr.employee.form.increment.history.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//page[@name='promotion_history_information']"
+                   position="after">
+
+                <page name="increment_history_information"
+                      string="Increment History">
+
+                    <field name="increment_history_line_ids">
+
+                        <tree editable="bottom">
+                            <field name="increment_type"/>
+                            <field name="previous_salary_rule"/>
+                            <field name="present_salary_rule"/>
+                            <field name="effective_date"/>
+                            <field name="previous_gross"/>
+                            <field name="present_gross"/>
+                            <field name="increment_amount" readonly="1"/>
+                        </tree>
+
+                        <form string="Increment History">
+                            <group>
+                                <group>
+                                    <field name="increment_type"/>
+                                    <field name="effective_date"/>
+                                    <field name="previous_salary_rule"/>
+                                    <field name="present_salary_rule"/>
+                                </group>
+
+                                <group>
+                                    <field name="previous_gross"/>
+                                    <field name="present_gross"/>
+                                    <field name="increment_amount"
+                                           readonly="1"/>
+                                </group>
+                            </group>
+                        </form>
+
+                    </field>
+
+                </page>
+
+            </xpath>
+
+        </field>
+    </record>
+
+    <!--    Employee Training History-->
+    <record id="view_employee_form_training_history_inherit"
+            model="ir.ui.view">
+        <field name="name">hr.employee.form.training.history.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//page[@name='increment_history_information']"
+                   position="after">
+
+                <page name="training_history_information"
+                      string="Training History">
+
+                    <field name="training_history_line_ids">
+
+                        <tree editable="bottom">
+                            <field name="training_topic"/>
+                            <field name="training_conducted_by"/>
+                            <field name="training_type"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="training_month"/>
+                            <field name="training_year"/>
+                            <field name="training_hour"/>
+                            <field name="training_status"/>
+                        </tree>
+
+                        <form string="Training History">
+                            <group>
+                                <group>
+                                    <field name="training_topic"/>
+                                    <field name="training_conducted_by"/>
+                                    <field name="training_type"/>
+                                    <field name="training_status"/>
+                                </group>
+
+                                <group>
+                                    <field name="start_date"/>
+                                    <field name="end_date"/>
+                                    <field name="training_month"/>
+                                    <field name="training_year"/>
+                                </group>
+                            </group>
+
+                            <group>
+                                <field name="training_hour"/>
+                                <field name="remarks"/>
+                            </group>
+                        </form>
+
+                    </field>
+
+                </page>
+
+            </xpath>
+
+        </field>
+    </record>
+
+    <!--    Education field group-->
+    <record id="view_employee_form_hide_education_group"
+            model="ir.ui.view">
+        <field name="name">hr.employee.form.hide.education.group</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='certificate']/ancestor::group[1]"
+                   position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!--    Bank Information-->
+    <record id="view_employee_form_private_contact_inherit"
+            model="ir.ui.view">
+        <field name="name">hr.employee.form.private.contact.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Replace Bank Account -->
+            <xpath expr="//field[@name='bank_account_id']"
+                   position="replace">
+                <field name="bank_name"/>
+            </xpath>
+
+            <!-- Replace Language -->
+            <xpath expr="//field[@name='lang']"
+                   position="replace">
+                <field name="routing_no"/>
+            </xpath>
+
+            <!-- Add below Routing No -->
+            <xpath expr="//field[@name='routing_no']"
+                   position="after">
+                <field name="issuing_branch"/>
+                <field name="swift_bank_code"/>
+            </xpath>
+
+        </field>
+    </record>
+
+
+</odoo>

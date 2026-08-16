@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_employee_education_line_user,employee.education.line user,model_employee_education_line,hr.group_hr_user,1,1,1,1
+
+access_employee_professional_certification_line,employee.professional.certification.line,model_employee_professional_certification_line,hr.group_hr_user,1,1,1,1
+access_employee_language_proficiency_line,employee.language.proficiency.line,model_employee_language_proficiency_line,hr.group_hr_user,1,1,1,1
+access_employee_nomination_line,employee.nomination.line,model_employee_nomination_line,hr.group_hr_user,1,1,1,1
+access_employee_children_line,employee.children.line,model_employee_children_line,hr.group_hr_user,1,1,1,1
+access_employee_reference_line,employee.reference.line,model_employee_reference_line,hr.group_hr_user,1,1,1,1
+access_employee_promotion_history_line,employee.promotion.history.line,model_employee_promotion_history_line,hr.group_hr_user,1,1,1,1
+access_employee_increment_history_line,employee.increment.history.line,model_employee_increment_history_line,hr.group_hr_user,1,1,1,1
+access_employee_training_history_line,employee.training.history.line,model_employee_training_history_line,hr.group_hr_manager,1,1,1,1
+access_branch_info,branch.info,model_branch_info,hr.group_hr_manager,1,1,1,1
