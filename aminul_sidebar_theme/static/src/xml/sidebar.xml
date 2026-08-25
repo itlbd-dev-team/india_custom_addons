@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="aminul_sidebar_theme.Sidebar" owl="1">
+        <div>
+            <!-- Mobile floating toggle -->
+            <button class="o_aminul_sidebar_mobile_toggle btn"
+                    t-on-click="toggleMobile"
+                    title="Menu">
+                <i class="fa fa-bars"/>
+            </button>
+
+            <!-- Backdrop for mobile drawer -->
+            <div class="o_aminul_sidebar_backdrop"
+                 t-if="state.mobileOpen"
+                 t-on-click="toggleMobile"/>
+
+            <div t-attf-class="o_aminul_sidebar
+                    {{ state.collapsed ? 'o_collapsed' : '' }}
+                    {{ state.mobileOpen ? 'o_mobile_open' : '' }}">
+
+                <div class="o_aminul_sidebar_header">
+                    <span class="o_aminul_sidebar_brand">
+                        <i class="fa fa-th-large"/>
+                        <span class="o_aminul_sidebar_brand_text">Menu</span>
+                    </span>
+                    <button class="o_aminul_sidebar_desktop_toggle btn"
+                            t-on-click="toggleCollapsed"
+                            title="Collapse / Expand">
+                        <i class="fa fa-angle-double-left" t-if="!state.collapsed"/>
+                        <i class="fa fa-angle-double-right" t-if="state.collapsed"/>
+                    </button>
+                </div>
+
+                <div class="o_aminul_sidebar_body">
+                    <ul class="o_aminul_sidebar_tree">
+                        <t t-foreach="apps" t-as="menu" t-key="menu.id">
+                            <t t-call="aminul_sidebar_theme.SidebarMenuItem">
+                                <t t-set="menu" t-value="menu"/>
+                                <t t-set="depth" t-value="0"/>
+                            </t>
+                        </t>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="aminul_sidebar_theme.SidebarMenuItem" owl="1">
+        <li t-attf-class="o_aminul_sidebar_node o_depth_{{depth}}
+                {{ isActiveApp(menu) or isActiveLeaf(menu) ? 'o_active' : '' }}">
+            <div class="o_aminul_sidebar_item" t-on-click="() => this.onClickMenu(menu)">
+                <t t-if="depth === 0">
+                    <img t-if="menu.webIconData" t-att-src="menu.webIconData"
+                         class="o_aminul_sidebar_icon_img" alt=""/>
+                    <img t-else=""
+                         src="/aminul_sidebar_theme/static/src/img/itl_logo.png"
+                         class="o_aminul_sidebar_icon_img o_aminul_sidebar_fallback_logo"
+                         alt=""/>
+                </t>
+                <t t-else="">
+                    <i class="fa fa-circle-o o_aminul_sidebar_bullet"/>
+                </t>
+                <span class="o_aminul_sidebar_label" t-esc="menu.name"/>
+                <i t-if="hasChildren(menu)"
+                   t-attf-class="fa fa-angle-right o_aminul_sidebar_caret
+                        {{ isOpen(menu) ? 'o_open' : '' }}"
+                   t-on-click="(ev) => this.toggleSection(menu, ev)"/>
+            </div>
+            <ul t-if="hasChildren(menu) and isOpen(menu)" class="o_aminul_sidebar_submenu">
+                <t t-foreach="getChildren(menu)" t-as="child" t-key="child.id">
+                    <t t-call="aminul_sidebar_theme.SidebarMenuItem">
+                        <t t-set="menu" t-value="child"/>
+                        <t t-set="depth" t-value="depth + 1"/>
+                    </t>
+                </t>
+            </ul>
+        </li>
+    </t>
+
+</templates>

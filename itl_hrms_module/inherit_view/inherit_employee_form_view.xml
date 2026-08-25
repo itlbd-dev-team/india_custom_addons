@@ -325,7 +325,7 @@
                     <field name="nomination_line_ids">
 
                         <tree editable="bottom">
-                            <field name="types"/>
+                            <field name="types" placeholder="Select at least One"/>
                             <field name="entitlement_name"/>
                             <field name="nominee_name"/>
                             <field name="percentage_share"/>

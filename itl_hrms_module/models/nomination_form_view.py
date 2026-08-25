@@ -72,7 +72,7 @@ class EmployeeNominationLine(models.Model):
     permanent_address = fields.Text(
         string='Permanent Address'
     )
-    types = fields.Selection([('nominee', 'Nominee'), ('emergency_contact', 'Emergency Contact'), ('family','Family')], string='Types')
+    types = fields.Selection([('all','All'),('nominee', 'Nominee'), ('emergency_contact', 'Emergency Contact'), ('family','Family')], string='Types')
 
 
     @api.constrains('nomination_line_ids')

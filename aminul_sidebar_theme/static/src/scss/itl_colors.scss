@@ -1,0 +1,229 @@
+// Aminul Sidebar Backend Theme - ITL brand colors
+// Sampled from the ITL logo (navy #252a48 on white).
+// -----------------------------------------------------------------------
+$itl-primary: #252a48;
+$itl-primary-dark: #171a30;
+$itl-primary-light: #3c4470;
+$itl-primary-soft: rgba(37, 42, 72, .08);
+$itl-primary-soft-hover: rgba(37, 42, 72, .14);
+$itl-on-primary: #ffffff;
+
+// =========================================================================
+// 1) Top header / navbar
+// =========================================================================
+.o_main_navbar {
+    background-color: $itl-primary !important;
+    border-bottom: 1px solid $itl-primary-dark;
+
+    > a, > .o_menu_apps > a, .o_navbar_apps_menu > a,
+    .o_menu_brand, .dropdown-toggle {
+        color: rgba(255, 255, 255, .92) !important;
+    }
+
+    > a:hover, .dropdown-toggle:hover,
+    .o_navbar_apps_menu > a:hover {
+        background-color: rgba(255, 255, 255, .08) !important;
+        color: #fff !important;
+    }
+
+    .o_main_navbar > li > a,
+    .o_main_navbar .o_menu_systray > * {
+        color: rgba(255, 255, 255, .85);
+    }
+}
+
+// ---- sidebar header follows the same navy for visual continuity --------
+.o_aminul_sidebar_header {
+    background: $itl-primary-dark;
+}
+.o_aminul_sidebar {
+    background: $itl-primary;
+}
+.o_aminul_sidebar_item:hover {
+    background: rgba(255, 255, 255, .08);
+}
+.o_aminul_sidebar_node.o_active > .o_aminul_sidebar_item {
+    background: $itl-primary-light;
+}
+.o_aminul_sidebar_fallback_logo {
+    border-radius: 3px;
+    background: #fff;
+    padding: 1px;
+}
+
+// =========================================================================
+// 2) Primary buttons
+// =========================================================================
+.btn-primary {
+    background-color: $itl-primary !important;
+    border-color: $itl-primary !important;
+
+    &:hover, &:focus, &:active {
+        background-color: $itl-primary-dark !important;
+        border-color: $itl-primary-dark !important;
+    }
+    &:disabled, &.disabled {
+        background-color: $itl-primary-light !important;
+        border-color: $itl-primary-light !important;
+        opacity: .55;
+    }
+}
+
+// =========================================================================
+// 3) Tree / list view
+// =========================================================================
+.o_list_view {
+    thead {
+        background-color: #eef0f6;
+
+        th {
+            color: $itl-primary;
+            font-weight: 600;
+            border-bottom: 2px solid $itl-primary;
+        }
+    }
+
+    .o_data_row:hover {
+        background-color: $itl-primary-soft;
+    }
+
+    .o_data_row.o_selected_row,
+    .o_data_row.o_data_row_selected {
+        background-color: $itl-primary-soft-hover;
+    }
+
+    .o_list_record_selector input:checked ~ * {
+        accent-color: $itl-primary;
+    }
+
+    .o_optional_columns_dropdown_toggle,
+    .o_list_table thead th.o_column_sortable:hover {
+        color: $itl-primary;
+    }
+}
+
+// =========================================================================
+// 4) Search view
+// =========================================================================
+.o_searchview {
+    border-color: $itl-primary-light !important;
+
+    &.o_focused, &:focus-within {
+        border-color: $itl-primary !important;
+        box-shadow: 0 0 0 .1rem $itl-primary-soft-hover;
+    }
+}
+
+.o_searchview_facet {
+    border: 1px solid $itl-primary;
+    border-radius: 3px;
+    overflow: hidden;
+
+    .o_searchview_facet_label {
+        background-color: $itl-primary;
+        color: #fff;
+    }
+}
+
+.o_search_panel {
+    .active, .o_search_panel_label.active {
+        color: $itl-primary;
+        font-weight: 600;
+    }
+    input[type="checkbox"]:checked, input[type="radio"]:checked {
+        accent-color: $itl-primary;
+    }
+}
+
+.o_cp_bottom_left .o_facet_values,
+.dropdown-item.selected, .dropdown-item.active {
+    color: $itl-primary;
+}
+
+// =========================================================================
+// 5) Form view - keep standard Odoo layout, tint the interactive accents
+// =========================================================================
+.o_form_view {
+    .o_input:focus, .o_field_widget:focus-within,
+    .o_input.o_input_focus {
+        border-color: $itl-primary !important;
+        box-shadow: 0 0 0 .05rem $itl-primary-soft-hover;
+    }
+
+    .o_required_modifier .o_input,
+    .o_required_modifier.o_field_widget input,
+    .o_required_modifier.o_field_widget textarea {
+        border-bottom: 1px solid $itl-primary-light;
+    }
+
+    a, .o_form_uri {
+        color: $itl-primary;
+    }
+
+    // ---- notebook / tabs -------------------------------------------------
+    .o_notebook {
+        .nav-tabs {
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .nav-link {
+            color: #666;
+            border: none;
+            border-bottom: 2px solid transparent;
+            transition: color .12s ease, border-color .12s ease, background-color .12s ease;
+
+            &:hover {
+                color: $itl-primary;
+                border-bottom-color: $itl-primary-light;
+                background-color: $itl-primary-soft;
+                cursor: pointer;
+            }
+
+            &.active {
+                color: $itl-primary;
+                font-weight: 600;
+                border-bottom: 2px solid $itl-primary;
+                background-color: transparent;
+            }
+        }
+    }
+
+    // ---- statusbar ---------------------------------------------------
+    .o_statusbar_status {
+        .o_arrow_button {
+            color: #6c757d;
+            background-color: #e9ecef;
+
+            &:not(.o_arrow_button_current):hover {
+                background-color: $itl-primary-soft-hover;
+                color: $itl-primary;
+            }
+
+            &.o_arrow_button_current,
+            &.o_arrow_button_current.disabled,
+            &.disabled.o_arrow_button_current {
+                background-color: $itl-primary;
+                color: #fff;
+            }
+        }
+
+        .o_statusbar_buttons .btn-primary {
+            background-color: $itl-primary !important;
+            border-color: $itl-primary !important;
+        }
+    }
+
+    .o_form_statusbar {
+        border-bottom: 1px solid #dee2e6;
+    }
+}
+
+// =========================================================================
+// 6) Misc: breadcrumb + pager active accents to match
+// =========================================================================
+.o_breadcrumb .active, .breadcrumb-item.active {
+    color: $itl-primary;
+}
+.o_pager_value, .o_pager button:hover {
+    color: $itl-primary;
+}
