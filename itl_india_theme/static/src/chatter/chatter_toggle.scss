@@ -1,0 +1,23 @@
+// Chatter hidden by default; body.o_itl_india_chatter_shown shows it.
+body:not(.o_itl_india_chatter_shown) .o_FormRenderer_chatterContainer {
+    display: none !important;
+}
+
+// "Show Chatter": only on forms that have a chatter, while it is hidden
+.o_itl_india_show_chatter {
+    display: none !important;
+}
+body:not(.o_itl_india_chatter_shown) .o_action_manager:has(.o_FormRenderer_chatterContainer) .o_itl_india_show_chatter {
+    display: inline-flex !important;
+    align-items: center;
+}
+
+// "Hide Chatter": while the chatter is shown
+.o_itl_india_hide_chatter {
+    display: none !important;
+}
+body.o_itl_india_chatter_shown .o_itl_india_hide_chatter {
+    display: inline-flex !important;
+    align-items: center;
+    color: #252a48;
+}

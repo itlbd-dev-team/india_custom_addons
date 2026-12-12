@@ -1,0 +1,396 @@
+// ITL India Theme - backend polish: hover effects, list (tree) view,
+// form view, kanban, control panel, buttons and dropdowns.
+// Colours match itl_colors.scss; change them there and here together.
+// -----------------------------------------------------------------------
+$itl-ui-primary: #252a48;
+$itl-ui-primary-light: #3c4470;
+$itl-ui-gold: #f2a900;
+$itl-ui-soft: rgba(37, 42, 72, .06);
+$itl-ui-soft-strong: rgba(37, 42, 72, .12);
+$itl-ui-border: #e4e7ec;
+$itl-ui-bg: #f5f6fa;
+$itl-ui-radius: 8px;
+$itl-ui-shadow: 0 1px 3px rgba(16, 24, 40, .08), 0 1px 2px rgba(16, 24, 40, .04);
+$itl-ui-shadow-hover: 0 8px 20px rgba(16, 24, 40, .12);
+$itl-ui-ease: .15s ease;
+
+// =========================================================================
+// Buttons: smooth hover lift on every button
+// =========================================================================
+.o_web_client {
+    .btn {
+        transition: background-color $itl-ui-ease, border-color $itl-ui-ease,
+                    color $itl-ui-ease, box-shadow $itl-ui-ease, transform $itl-ui-ease;
+    }
+
+    .btn-primary:not(:disabled):not(.disabled):hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(225, 140, 73, .35);
+    }
+
+    .btn-secondary, .btn-light {
+        &:not(:disabled):not(.disabled):hover {
+            background-color: $itl-ui-soft-strong;
+            border-color: $itl-ui-primary-light;
+            color: $itl-ui-primary;
+        }
+    }
+
+    .btn-link:hover {
+        color: $itl-ui-primary;
+    }
+}
+
+// =========================================================================
+// Dropdowns (filters, group by, actions, systray)
+// =========================================================================
+// .dropdown-menu hover: see itl_colors.scss (ITL orange, as custom_login_page)
+
+// =========================================================================
+// Control panel (breadcrumb, search, pager, view switcher)
+// =========================================================================
+.o_control_panel {
+    border-bottom: 1px solid $itl-ui-border;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+
+    .breadcrumb-item a {
+        color: $itl-ui-primary-light;
+        transition: color $itl-ui-ease;
+
+        &:hover {
+            color: $itl-ui-primary;
+            text-decoration: underline;
+        }
+    }
+
+    .o_cp_switch_buttons .btn {
+        &:hover {
+            background-color: $itl-ui-soft-strong;
+            color: $itl-ui-primary;
+        }
+        &.active {
+            background-color: $itl-ui-primary;
+            border-color: $itl-ui-primary;
+            color: #fff;
+        }
+    }
+
+    .o_searchview {
+        border-radius: 6px;
+        transition: border-color $itl-ui-ease, box-shadow $itl-ui-ease;
+
+        &:hover {
+            border-color: $itl-ui-primary !important;
+        }
+    }
+}
+
+// =========================================================================
+// List (tree) view
+// =========================================================================
+.o_list_renderer {
+    .o_list_table {
+        // Bootstrap 5 tables paint rows through these variables
+        --bs-table-hover-bg: #{$itl-ui-soft-strong};
+        --bs-table-striped-bg: #{$itl-ui-soft};
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+
+            th {
+                background-color: #eef0f6;
+                text-transform: uppercase;
+                font-size: .78rem;
+                letter-spacing: .03em;
+                transition: background-color $itl-ui-ease, color $itl-ui-ease;
+
+                &.o_column_sortable:hover {
+                    background-color: #e2e5f0;
+                    color: $itl-ui-primary;
+                }
+            }
+        }
+
+        tbody > tr.o_data_row {
+            transition: background-color $itl-ui-ease;
+
+            > td {
+                transition: background-color $itl-ui-ease, box-shadow $itl-ui-ease;
+            }
+
+            &:hover > td {
+                background-color: $itl-ui-soft-strong;
+            }
+
+            // gold accent bar on the hovered / selected row
+            &:hover > td:first-child,
+            &.o_data_row_selected > td:first-child,
+            &.o_selected_row > td:first-child {
+                box-shadow: inset 3px 0 0 $itl-ui-gold;
+            }
+
+            &.o_data_row_selected > td {
+                background-color: rgba(37, 42, 72, .16);
+            }
+        }
+
+        // editable row being edited
+        tbody > tr.o_selected_row > td {
+            background-color: #fff;
+        }
+
+        // group headers
+        .o_group_header {
+            > th, > td {
+                background-color: #f7f8fb;
+                transition: background-color $itl-ui-ease;
+            }
+
+            &:hover > th, &:hover > td {
+                background-color: #eceef5;
+                color: $itl-ui-primary;
+            }
+        }
+
+        tfoot td {
+            background-color: #f7f8fb;
+            font-weight: 600;
+            color: $itl-ui-primary;
+        }
+    }
+
+    // "Add a line" link in one2many lists
+    .o_field_x2many_list_row_add a {
+        font-weight: 600;
+        color: $itl-ui-primary-light;
+
+        &:hover {
+            color: $itl-ui-primary;
+        }
+    }
+
+    .o_list_record_remove:hover {
+        color: #d92d20;
+    }
+}
+
+// =========================================================================
+// Form view
+// =========================================================================
+.o_form_view {
+    .o_form_sheet_bg {
+        background-color: $itl-ui-bg;
+    }
+
+    .o_form_sheet {
+        border: 1px solid $itl-ui-border !important;
+        border-radius: 10px;
+        box-shadow: $itl-ui-shadow;
+    }
+
+    // record title
+    .oe_title h1 {
+        color: $itl-ui-primary;
+    }
+
+    // separators / group titles get an accent bar
+    .o_horizontal_separator,
+    .o_group > .o_horizontal_separator,
+    .o_inner_group > .o_horizontal_separator {
+        color: $itl-ui-primary;
+        font-weight: 700;
+        border-left: 3px solid $itl-ui-gold;
+        padding-left: 8px;
+    }
+
+    // field labels: bold, slightly larger than standard
+    .o_td_label .o_form_label,
+    .o_inner_group .o_form_label,
+    .o_group .o_form_label,
+    .o_wrap_label .o_form_label {
+        color: #1d2939 !important;
+        font-weight: 700 !important;
+        font-size: 15px;
+        opacity: 1 !important;     // Odoo greys out some labels (e.g. read-only)
+    }
+
+    // editable inputs in form groups: full light-navy border
+    $itl-input-border: #b9c1de;
+    :is(.o_group, .o_inner_group) .o_field_widget:not(.o_readonly_modifier):not(.o_field_boolean):not(.o_field_radio):not(.o_field_progressbar) {
+        .o_input,
+        select.o_input,
+        textarea.o_input {
+            border: 1px solid $itl-input-border !important;
+            border-radius: 6px;
+            padding: 4px 8px;
+            background-color: #fff;
+            min-height: 32px;
+            transition: border-color $itl-ui-ease, box-shadow $itl-ui-ease, background-color $itl-ui-ease;
+
+            &:hover {
+                border-color: $itl-ui-primary-light !important;
+                background-color: #fafbff;
+            }
+
+            &:focus, &:focus-within {
+                border-color: $itl-ui-primary !important;
+                box-shadow: 0 0 0 3px rgba(37, 42, 72, .12) !important;
+                background-color: #fff;
+            }
+        }
+
+        // many2many tags: the border goes around tags + input together
+        &.o_field_many2many_tags {
+            border: 1px solid $itl-input-border;
+            border-radius: 6px;
+            padding: 2px 6px;
+            min-height: 32px;
+            transition: border-color $itl-ui-ease, box-shadow $itl-ui-ease;
+
+            .o_input {
+                border: none !important;
+                box-shadow: none !important;
+                min-height: 0;
+                padding: 2px 4px;
+            }
+
+            &:hover {
+                border-color: $itl-ui-primary-light;
+            }
+            &:focus-within {
+                border-color: $itl-ui-primary;
+                box-shadow: 0 0 0 3px rgba(37, 42, 72, .12);
+            }
+        }
+    }
+
+    // smart (stat) buttons
+    .oe_button_box .oe_stat_button {
+        transition: background-color $itl-ui-ease, color $itl-ui-ease, box-shadow $itl-ui-ease;
+
+        &:hover {
+            background-color: $itl-ui-soft-strong;
+            color: $itl-ui-primary;
+            box-shadow: inset 0 -2px 0 $itl-ui-gold;
+
+            .o_button_icon {
+                color: $itl-ui-primary;
+            }
+        }
+    }
+
+    // statusbar buttons
+    .o_statusbar_buttons .btn-secondary:hover {
+        background-color: $itl-ui-soft-strong;
+        color: $itl-ui-primary;
+    }
+
+    // notebook tabs: see itl_colors.scss (header navy)
+
+    // image fields (avatars) lift on hover
+    .oe_avatar img, .o_field_image img {
+        transition: transform $itl-ui-ease, box-shadow $itl-ui-ease;
+
+        &:hover {
+            transform: scale(1.03);
+            box-shadow: $itl-ui-shadow-hover;
+        }
+    }
+}
+
+// Chatter
+.o_FormRenderer_chatterContainer, .o-mail-Form-chatter {
+    .btn:hover {
+        color: $itl-ui-primary;
+    }
+}
+
+// =========================================================================
+// Kanban cards
+// =========================================================================
+.o_kanban_view {
+    .o_kanban_record:not(.o_kanban_ghost) {
+        border-radius: $itl-ui-radius;
+        transition: box-shadow $itl-ui-ease, transform $itl-ui-ease, border-color $itl-ui-ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: $itl-ui-shadow-hover;
+            border-color: $itl-ui-primary-light;
+        }
+    }
+
+    .o_kanban_group .o_kanban_header_title:hover {
+        color: $itl-ui-primary;
+    }
+}
+
+// =========================================================================
+// Modals
+// =========================================================================
+.modal-content {
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 20px 50px rgba(16, 24, 40, .25);
+
+    .modal-header {
+        background-color: $itl-ui-primary;
+        color: #fff;
+        border-radius: 10px 10px 0 0;
+
+        .modal-title {
+            color: #fff;
+        }
+
+        .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+    }
+}
+
+// =========================================================================
+// Settings page boxes
+// =========================================================================
+.o_settings_container .o_setting_box {
+    border-radius: 6px;
+    transition: background-color $itl-ui-ease;
+
+    &:hover {
+        background-color: $itl-ui-soft;
+    }
+}
+
+// =========================================================================
+// Form width: use the whole screen instead of Odoo's fixed container widths
+// (540 / 720 / 960 / 1140 / 1320 px). Small side margin, growing with the screen.
+// =========================================================================
+.o_form_view .o_form_sheet_bg > .o_form_sheet {
+    width: auto;
+    max-width: none !important;
+    margin-left: 8px;
+    margin-right: 8px;
+
+    @media (min-width: 768px) {
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+    @media (min-width: 1400px) {
+        margin-left: 24px;
+        margin-right: 24px;
+    }
+}
+
+// Wide screens with the chatter on the side: the form part takes the space
+.o_form_view.o_xxl_form_view {
+    .o_form_view_container {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+    }
+    .o_form_sheet_bg > .o_form_sheet {
+        width: auto;
+        max-width: none !important;
+    }
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+    <!-- "Show Chatter" next to the pager; shown only on forms with a chatter, while it is hidden -->
+    <t t-name="itl_india_theme.FormControlPanel" t-inherit="web.FormControlPanel" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('o_cp_bottom_right')]" position="after">
+            <button type="button" class="btn btn-primary o_itl_india_show_chatter ms-3"
+                    title="Show Chatter" t-on-click="itlShowChatter">
+                <i class="fa fa-comments-o me-1"/> Show Chatter
+            </button>
+        </xpath>
+    </t>
+
+    <!-- "Hide Chatter" at the end of the chatter top bar, while it is shown -->
+    <t t-name="itl_india_theme.ChatterTopbar" t-inherit="mail.ChatterTopbar" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('o_ChatterTopbar_tools')]" position="after">
+            <button type="button" class="btn btn-secondary o_itl_india_hide_chatter text-nowrap my-2 ms-2 me-3"
+                    title="Hide Chatter" t-on-click="itlHideChatter">
+                <i class="fa fa-eye-slash me-1"/> Hide
+            </button>
+        </xpath>
+    </t>
+
+</templates>

@@ -74,11 +74,11 @@ class EmployeeNominationLine(models.Model):
     )
     types = fields.Selection([('all','All'),('nominee', 'Nominee'), ('emergency_contact', 'Emergency Contact'), ('family','Family')], string='Types')
 
-
-    @api.constrains('nomination_line_ids')
+    @api.constrains('employee_id', 'entitlement_name', 'percentage_share')
     def _check_nominee_share(self):
-        for employee in self:
-            for entitlement in ['pf', 'gratuity']:
+        """PF and Gratuity nominee shares of one employee may not exceed 100%."""
+        for employee in self.mapped('employee_id'):
+            for entitlement in ('pf', 'gratuity'):
                 total = sum(
                     employee.nomination_line_ids.filtered(
                         lambda r: r.entitlement_name == entitlement
@@ -86,5 +86,5 @@ class EmployeeNominationLine(models.Model):
                 )
                 if total > 100:
                     raise ValidationError(
-                        f"Total share for {entitlement.upper()} cannot exceed 100%."
+                        _("Total share for %s cannot exceed 100%%.") % entitlement.upper()
                     )

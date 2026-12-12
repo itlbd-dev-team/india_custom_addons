@@ -44,9 +44,6 @@
                             <div class="o_kanban_record">
                                 <div class="o_kanban_record_title">
                                     <field name="name"/>
-                                    Days
-                                    <field name="name"/>
-                                    Days
                                 </div>
                                 <div class="o_kanban_record_bottom">
                                     <field name="created_by" widget="many2one_avatar_user"/>
@@ -68,18 +65,28 @@
         <field name="arch" type="xml">
             <form string="Reminder Configuration">
                 <sheet>
-
-                    <group col="2">
-                        <group>
-                            <field name="reminder_days"/>
-                            <field name="name" placeholder="e.g. Certificate Expiry Reminder"/>
+                    <div class="oe_title">
+                        <label for="name" string="Reminder"/>
+                        <h1>
+                            <field name="name" readonly="1" placeholder="Set the interval below"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Schedule">
+                            <label for="reminder_days" string="Remind Every"/>
+                            <div class="o_row">
+                                <field name="reminder_days" class="oe_inline"/>
+                                <span>days</span>
+                            </div>
                         </group>
-
-                        <group>
-                            <field name="created_by" readonly="1"/>
+                        <group string="Information">
+                            <field name="created_by" readonly="1" widget="many2one_avatar_user"/>
                         </group>
                     </group>
-
+                    <div class="text-muted small">
+                        After a reminder is sent, the next one is scheduled this many days later
+                        for every certificate that uses this interval.
+                    </div>
                 </sheet>
             </form>
         </field>
@@ -103,7 +110,8 @@
 
 
     <menuitem id="menu_module_conf" name="Configuration"
-              parent="india_compliance_certificate.menu_root_certificate_module" sequence="10"/>
+              parent="india_compliance_certificate.menu_root_certificate_module" sequence="10"
+              groups="india_compliance_certificate.group_certificate_team_lead"/>
 
     <menuitem id="menu_reminder_conf" name="Notification Reminder"
               parent="india_compliance_certificate.menu_module_conf" action="action_reminder_conf" sequence="-10"/>

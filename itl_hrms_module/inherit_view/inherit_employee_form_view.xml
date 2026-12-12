@@ -651,23 +651,32 @@
         <field name="name">hr.employee.form.private.contact.inherit</field>
         <field name="model">hr.employee</field>
         <field name="inherit_id" ref="hr.view_employee_form"/>
+        <!-- applied after hr_contract's own bank_account_id replace -->
+        <field name="priority">99</field>
         <field name="arch" type="xml">
 
-            <!-- Replace Bank Account -->
+            <!--
+                Hide Bank Account and Language instead of replacing them.
+                Other modules (hr_contract, hr_payroll_community, ...) xpath on
+                these fields; removing them makes those modules fail to
+                install/upgrade with "cannot be located in parent view".
+            -->
             <xpath expr="//field[@name='bank_account_id']"
-                   position="replace">
+                   position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='bank_account_id']"
+                   position="after">
                 <field name="bank_name"/>
             </xpath>
 
-            <!-- Replace Language -->
             <xpath expr="//field[@name='lang']"
-                   position="replace">
-                <field name="routing_no"/>
+                   position="attributes">
+                <attribute name="invisible">1</attribute>
             </xpath>
-
-            <!-- Add below Routing No -->
-            <xpath expr="//field[@name='routing_no']"
+            <xpath expr="//field[@name='lang']"
                    position="after">
+                <field name="routing_no"/>
                 <field name="issuing_branch"/>
                 <field name="swift_bank_code"/>
             </xpath>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--
+        ITL split-screen login layout, same design as custom_login_page.
+        Login, sign-up and reset-password pages all call web.login_layout,
+        so they all get it. Priority 30 beats website's 20.
+    -->
+    <template id="web_login_layout_itl_india" inherit_id="web.login_layout" name="ITL India Login Layout" priority="30">
+        <xpath expr="t" position="replace">
+          <t t-call="web.frontend_layout">
+            <t t-set="html_data" t-value="{'style': 'height: 100%;'}"/>
+            <t t-set="body_classname" t-value="'itl-login-body'"/>
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+            <t t-set="itl_company" t-value="request.env.company.sudo() if request.db else False"/>
+            <t t-set="itl_company_name" t-value="itl_company.name if itl_company else 'ITL'"/>
+            <t t-set="itl_path" t-value="request.httprequest.path or ''"/>
+            <t t-set="itl_is_signup" t-value="itl_path.startswith('/web/signup')"/>
+            <t t-set="itl_is_reset" t-value="itl_path.startswith('/web/reset_password')"/>
+
+            <div class="itl-login">
+                <!-- Brand panel -->
+                <div class="itl-login__brand">
+                    <div class="itl-login__brand-bg"/>
+                    <div class="itl-login__brand-content">
+                        <div class="itl-login__mark">ITL</div>
+                        <h1 class="itl-login__headline" t-esc="itl_company_name"/>
+                        <p class="itl-login__tagline">Integrated ERP for HR, Payroll, Finance
+                            and Operations.</p>
+                        <ul class="itl-login__points">
+                            <li><i class="fa fa-check-circle"/> One platform for every department</li>
+                            <li><i class="fa fa-check-circle"/> Real-time reports and approvals</li>
+                            <li><i class="fa fa-check-circle"/> Secure, role-based access</li>
+                        </ul>
+                    </div>
+                    <div class="itl-login__brand-footer">
+                        © <t t-esc="datetime.date.today().year"/> <t t-esc="itl_company_name"/>. All rights reserved.
+                    </div>
+                </div>
+
+                <!-- Form panel -->
+                <div class="itl-login__panel">
+                    <div t-attf-class="itl-login__card o_database_list {{login_card_classes}}">
+                        <div class="itl-login__logo">
+                            <img t-attf-src="/web/binary/company_logo{{ '?dbname='+db if db else '' }}" alt="Logo"/>
+                        </div>
+                        <div class="itl-login__heading">
+                            <t t-if="itl_is_reset">
+                                <h2>Reset password</h2>
+                                <p>Enter your email and we will send you a reset link.</p>
+                            </t>
+                            <t t-elif="itl_is_signup">
+                                <h2>Create account</h2>
+                                <p>Sign up for <strong t-esc="itl_company_name"/></p>
+                            </t>
+                            <t t-else="">
+                                <h2>Welcome back</h2>
+                                <p>Sign in to <strong t-esc="itl_company_name"/></p>
+                            </t>
+                        </div>
+                        <t t-out="0"/>
+                        <div class="itl-login__footer" t-if="not disable_footer">
+                            <span>Powered by <strong>ITL</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          </t>
+        </xpath>
+    </template>
+
+    <!--
+        Login form tweaks. The database selector is kept on purpose: after a
+        database restore the server holds more than one database.
+    -->
+    <template id="web_login_itl_india" inherit_id="web.login" name="ITL India Login Form">
+        <xpath expr="//label[@for='login']" position="replace">
+            <label for="login" class="form-label">Username / Email</label>
+        </xpath>
+        <xpath expr="//input[@name='login']" position="attributes">
+            <attribute name="placeholder">Enter your username or email</attribute>
+        </xpath>
+        <xpath expr="//input[@name='password']" position="attributes">
+            <attribute name="placeholder">Enter your password</attribute>
+        </xpath>
+        <xpath expr="//button[@type='submit'][hasclass('btn-primary')]" position="replace">
+            <button type="submit" class="btn btn-primary itl-login__submit">Sign in <i class="fa fa-arrow-right ms-1"/></button>
+        </xpath>
+        <!-- Hide OAuth buttons such as "Log in with Odoo.com". -->
+        <xpath expr="//div[hasclass('o_login_auth')]" position="attributes">
+            <attribute name="t-if">False</attribute>
+        </xpath>
+    </template>
+</odoo>

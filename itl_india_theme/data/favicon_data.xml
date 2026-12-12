@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Runs on every install and every upgrade: puts the ITL logo back as
+         the browser-tab icon of all companies. -->
+    <function model="res.company" name="_itl_apply_favicon"/>
+</odoo>

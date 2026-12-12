@@ -1,0 +1,223 @@
+// ITL India Theme - start-button sidebar drawer.
+// Same design as custom_login_page (custom_itl_module): the sidebar keeps
+// its navy look with the blue accent on the current app.
+// -----------------------------------------------------------------------
+$itl-drawer-navy: #0b2545;
+$itl-drawer-gold: #f2a900;
+$itl-drawer-accent: #1f7ae0;
+$itl-drawer-text: #c7d2e3;
+
+// ---------- Start button (Odoo's default apps button) ----------
+.o_itl_india_start_btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 100%;
+    min-height: 40px;
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-size: 18px;
+    transition: background-color .15s;
+
+    &:hover, &:focus, &.o_itl_india_start_btn_active {
+        background-color: rgba(255, 255, 255, .14);
+        outline: none;
+    }
+
+    &.o_itl_india_start_btn_active {
+        box-shadow: inset 0 -3px 0 $itl-drawer-gold;
+    }
+}
+
+// ---------- Sidebar drawer ----------
+.o_itl_india_backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 37, 69, .35);
+    z-index: 1049;
+}
+
+.o_itl_india_drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 290px;
+    max-width: 85vw;
+    display: flex;
+    flex-direction: column;
+    background: $itl-drawer-navy;
+    color: $itl-drawer-text;
+    z-index: 1050;
+    transform: translateX(-100%);
+    transition: transform .22s ease;
+
+    &.o_itl_india_drawer_open {
+        transform: translateX(0);
+        // shadow only when open, so no grey edge shows while hidden
+        box-shadow: 6px 0 24px rgba(0, 0, 0, .25);
+    }
+}
+
+.o_itl_india_drawer_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.o_itl_india_drawer_brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.o_itl_india_drawer_mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: #fff;
+    color: $itl-drawer-navy;
+    font-weight: 800;
+    font-size: 14px;
+    border-bottom: 3px solid $itl-drawer-gold;
+}
+
+.o_itl_india_drawer_title {
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.o_itl_india_drawer_close {
+    flex-shrink: 0;
+    border: none;
+    background: transparent;
+    color: $itl-drawer-text;
+    font-size: 18px;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+
+    &:hover {
+        background: rgba(255, 255, 255, .10);
+        color: #fff;
+    }
+}
+
+.o_itl_india_drawer_search {
+    position: relative;
+    margin: 12px 14px 6px;
+
+    .fa-search {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: rgba(255, 255, 255, .45);
+    }
+
+    input {
+        width: 100%;
+        height: 38px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, .12);
+        background: rgba(255, 255, 255, .07);
+        color: #fff;
+        padding: 0 12px 0 34px;
+        outline: none;
+
+        &::placeholder {
+            color: rgba(255, 255, 255, .45);
+        }
+
+        &:focus {
+            border-color: $itl-drawer-accent;
+            background: rgba(255, 255, 255, .10);
+        }
+    }
+}
+
+.o_itl_india_apps {
+    list-style: none;
+    margin: 0;
+    padding: 6px 8px 16px;
+    overflow-y: auto;
+    flex: 1;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, .18);
+        border-radius: 3px;
+    }
+}
+
+.o_itl_india_app {
+    margin-bottom: 2px;
+}
+
+.o_itl_india_app_row {
+    display: flex;
+    align-items: center;
+    border-radius: 8px;
+    transition: background-color .15s;
+
+    &:hover {
+        background: rgba(255, 255, 255, .07);
+    }
+}
+
+.o_itl_india_app_current > .o_itl_india_app_row {
+    background: $itl-drawer-accent;
+
+    .o_itl_india_app_name {
+        color: #fff;
+    }
+}
+
+.o_itl_india_app_link {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px;
+    color: $itl-drawer-text;
+    text-decoration: none !important;
+    min-width: 0;
+
+    &:hover .o_itl_india_app_name {
+        color: #fff;
+    }
+}
+
+.o_itl_india_app_icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    object-fit: contain;
+    background: #fff;
+    padding: 2px;
+    flex-shrink: 0;
+}
+
+.o_itl_india_app_name {
+    font-weight: 500;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

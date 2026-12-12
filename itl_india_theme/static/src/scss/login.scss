@@ -1,0 +1,339 @@
+// ITL India Theme - login, sign-up and reset-password pages.
+// Same split-screen design as custom_login_page, in the backend's ITL navy.
+
+$itl-primary: #252a48;
+$itl-primary-dark: #171a30;
+$itl-primary-light: #3c4470;
+$itl-accent: #4a6cf7;
+$itl-gold: #f2a900;
+$itl-text: #1d2939;
+$itl-muted: #667085;
+$itl-border: #d0d5dd;
+
+// Left brand panel: same colours as custom_login_page
+$itl-brand-navy: #0b2545;
+$itl-brand-blue: #13315c;
+$itl-brand-accent: #1f7ae0;
+
+$itl-btn: #e18c49;
+$itl-btn-hover: shade-color($itl-btn, 15%);         // #bf773e
+$itl-btn-hover-border: shade-color($itl-btn, 20%);  // #b4703a
+$itl-btn-active: shade-color($itl-btn, 20%);        // #b4703a
+$itl-btn-active-border: shade-color($itl-btn, 25%); // #a96937
+
+// !important so no theme or website colour overrides it.
+@mixin itl-btn-primary {
+    background-color: $itl-btn !important;
+    border-color: $itl-btn !important;
+    color: #fff !important;
+    &:hover, &:focus, &:focus-visible {
+        background-color: $itl-btn-hover !important;
+        border-color: $itl-btn-hover-border !important;
+        color: #fff !important;
+    }
+    &:focus, &:focus-visible { box-shadow: 0 0 0 .25rem rgba($itl-btn, .5) !important; }
+    &:active, &.active {
+        background-color: $itl-btn-active !important;
+        border-color: $itl-btn-active-border !important;
+        color: #fff !important;
+    }
+    &:disabled, &.disabled {
+        background-color: $itl-btn !important;
+        border-color: $itl-btn !important;
+        color: #fff !important;
+        opacity: .65;
+    }
+}
+
+@mixin itl-btn-outline-primary {
+    background-color: transparent !important;
+    border-color: $itl-btn !important;
+    color: $itl-btn !important;
+    &:hover, &:focus, &:focus-visible, &:active, &.active {
+        background-color: $itl-btn !important;
+        border-color: $itl-btn !important;
+        color: #fff !important;
+    }
+    &:focus, &:focus-visible { box-shadow: 0 0 0 .25rem rgba($itl-btn, .5) !important; }
+}
+
+html, body.itl-login-body {
+    height: 100%;
+}
+
+body.itl-login-body {
+    background: #f4f6fa;
+    font-family: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    #wrapwrap, main {
+        min-height: 100%;
+        height: 100%;
+        background: transparent !important;
+    }
+
+    .btn-primary { @include itl-btn-primary; }
+    .btn-outline-primary { @include itl-btn-outline-primary; }
+}
+
+.itl-login {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+
+    // ---------- Brand panel ----------
+    &__brand {
+        position: relative;
+        flex: 1 1 55%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 56px 64px;
+        color: #fff;
+        overflow: hidden;
+        background: linear-gradient(135deg, $itl-brand-navy 0%, $itl-brand-blue 55%, $itl-brand-accent 140%);
+    }
+
+    // Company image (Settings > Companies > Login Background) under a navy
+    // overlay. With no image uploaded the 404 is ignored and the bundled ITL
+    // picture (static/src/img/itl_login_bg.jpg, same as custom_login_page) shows.
+    &__brand-bg {
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(135deg, rgba($itl-brand-navy, .92) 0%, rgba($itl-brand-blue, .82) 60%, rgba($itl-brand-accent, .55) 100%),
+            url('/itl_india_theme/login_background') center / cover no-repeat,
+            url('/itl_india_theme/static/src/img/itl_login_bg.jpg') center / cover no-repeat;
+        z-index: 0;
+
+        &::after {
+            content: "";
+            position: absolute;
+            width: 520px;
+            height: 520px;
+            right: -160px;
+            bottom: -180px;
+            border-radius: 50%;
+            border: 70px solid rgba(255, 255, 255, .05);
+        }
+    }
+
+    &__brand-content, &__brand-footer {
+        position: relative;
+        z-index: 1;
+    }
+
+    &__brand-content {
+        margin: auto 0;
+        max-width: 520px;
+    }
+
+    &__mark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 76px;
+        height: 76px;
+        border-radius: 18px;
+        background: #fff;
+        color: $itl-brand-navy;
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+        border-bottom: 4px solid $itl-gold;
+        margin-bottom: 28px;
+    }
+
+    &__headline {
+        font-size: 44px;
+        font-weight: 700;
+        line-height: 1.15;
+        margin-bottom: 14px;
+        color: #fff;
+    }
+
+    &__tagline {
+        font-size: 17px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, .82);
+        margin-bottom: 32px;
+    }
+
+    &__points {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            color: rgba(255, 255, 255, .9);
+            margin-bottom: 14px;
+        }
+
+        .fa {
+            color: $itl-gold;
+            font-size: 18px;
+        }
+    }
+
+    &__brand-footer {
+        font-size: 13px;
+        color: rgba(255, 255, 255, .6);
+    }
+
+    // ---------- Form panel ----------
+    &__panel {
+        flex: 1 1 45%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 24px;
+        background: #fff;
+    }
+
+    &__card {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    &__logo {
+        margin-bottom: 28px;
+
+        img {
+            max-height: 64px;
+            max-width: 220px;
+            width: auto;
+        }
+    }
+
+    &__heading {
+        margin-bottom: 28px;
+
+        h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: $itl-text;
+            margin-bottom: 6px;
+        }
+
+        p {
+            color: $itl-muted;
+            font-size: 15px;
+            margin: 0;
+
+            strong { color: $itl-text; }
+        }
+    }
+
+    .oe_login_form, .oe_signup_form, .oe_reset_password_form {
+        max-width: none !important;
+
+        .form-label, .col-form-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: $itl-text;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            height: 46px;
+            border-radius: 10px;
+            border: 1px solid $itl-border;
+            padding: 10px 14px;
+            font-size: 15px;
+            box-shadow: none;
+            transition: border-color .15s, box-shadow .15s;
+
+            &:focus {
+                border-color: $itl-btn;
+                box-shadow: 0 0 0 4px rgba($itl-btn, .15);
+            }
+
+            &[readonly] { background: #f9fafb; }
+        }
+
+        .input-group .btn { border-radius: 0 10px 10px 0; }
+        .input-group .form-control { border-radius: 10px 0 0 10px; }
+
+        .alert {
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            height: 48px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .btn-link, a:not(.btn) {
+            color: $itl-btn;
+
+            &:hover { color: $itl-btn-hover; }
+        }
+    }
+
+    .o_login_auth {
+        display: none !important;
+    }
+
+    &__footer {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 32px;
+        padding-top: 20px;
+        border-top: 1px solid #eaecf0;
+        font-size: 13px;
+        color: $itl-muted;
+
+        strong { color: $itl-btn; }
+    }
+
+    // ---------- Responsive ----------
+    @media (max-width: 991.98px) {
+        &__brand { padding: 40px; }
+        &__headline { font-size: 34px; }
+    }
+
+    @media (max-width: 767.98px) {
+        flex-direction: column;
+
+        &__brand {
+            flex: 0 0 auto;
+            padding: 28px 24px;
+        }
+
+        &__brand-content { margin: 0; }
+
+        &__mark {
+            width: 56px;
+            height: 56px;
+            font-size: 20px;
+            margin-bottom: 14px;
+        }
+
+        &__headline {
+            font-size: 26px;
+            margin-bottom: 6px;
+        }
+
+        &__tagline {
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+        &__points, &__brand-footer { display: none; }
+
+        &__panel {
+            flex: 1 0 auto;
+            align-items: flex-start;
+        }
+    }
+}

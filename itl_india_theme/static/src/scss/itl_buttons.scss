@@ -1,0 +1,65 @@
+// ITL button colour: same as custom_login_page (custom_itl_module).
+$itl-btn: #e18c49;
+$itl-btn-hover: shade-color($itl-btn, 15%);         // #bf773e
+$itl-btn-hover-border: shade-color($itl-btn, 20%);  // #b4703a
+$itl-btn-active: shade-color($itl-btn, 20%);        // #b4703a
+$itl-btn-active-border: shade-color($itl-btn, 25%); // #a96937
+
+// !important so no theme or website colour overrides it.
+@mixin itl-btn-primary {
+    background-color: $itl-btn !important;
+    border-color: $itl-btn !important;
+    color: #fff !important;
+    &:hover, &:focus, &:focus-visible {
+        background-color: $itl-btn-hover !important;
+        border-color: $itl-btn-hover-border !important;
+        color: #fff !important;
+    }
+    &:focus, &:focus-visible { box-shadow: 0 0 0 .25rem rgba($itl-btn, .5) !important; }
+    &:active, &.active {
+        background-color: $itl-btn-active !important;
+        border-color: $itl-btn-active-border !important;
+        color: #fff !important;
+    }
+    &:disabled, &.disabled {
+        background-color: $itl-btn !important;
+        border-color: $itl-btn !important;
+        color: #fff !important;
+        opacity: .65;
+    }
+}
+
+@mixin itl-btn-outline-primary {
+    background-color: transparent !important;
+    border-color: $itl-btn !important;
+    color: $itl-btn !important;
+    &:hover, &:focus, &:focus-visible, &:active, &.active {
+        background-color: $itl-btn !important;
+        border-color: $itl-btn !important;
+        color: #fff !important;
+    }
+    &:focus, &:focus-visible { box-shadow: 0 0 0 .25rem rgba($itl-btn, .5) !important; }
+}
+
+// Backend: every primary / outline-primary button in the ITL colour.
+.o_web_client {
+    .btn-primary, .btn-odoo {
+        @include itl-btn-primary;
+    }
+
+    .btn-outline-primary {
+        @include itl-btn-outline-primary;
+    }
+}
+
+// Progress bar widget (e.g. Renewal Progress): ITL orange fill
+.o_web_client .o_progressbar .o_progress {
+    border-color: rgba($itl-btn, .45);
+    border-radius: 999px;
+    background-color: #fdf1e7;
+
+    > div:not(.o_progress_exceed) {
+        background-color: $itl-btn !important;
+        border-radius: 999px;
+    }
+}

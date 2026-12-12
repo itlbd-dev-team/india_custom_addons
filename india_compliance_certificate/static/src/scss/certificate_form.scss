@@ -1,0 +1,202 @@
+// Certificate form: title, chips and key-figure cards.
+$itl-cert-navy: #252a48;
+$itl-cert-muted: #667085;
+$itl-cert-border: #e4e7ec;
+
+.o_itl_cert_title {
+    > label {
+        color: $itl-cert-muted;
+        font-size: .8rem;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+    }
+
+    h1 {
+        color: $itl-cert-navy;
+        font-weight: 700;
+    }
+}
+
+.o_itl_cert_subtitle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+
+    .o_itl_cert_chip {
+        width: auto !important;
+        min-width: 220px;
+
+        select, .o_input {
+            border: 1px solid $itl-cert-border !important;
+            border-radius: 999px;
+            padding: 2px 14px;
+            background-color: #eef0f6;
+            color: $itl-cert-navy;
+            font-weight: 600;
+        }
+    }
+
+    .o_itl_cert_body {
+        flex: 1 1 260px;
+        color: $itl-cert-muted;
+    }
+}
+
+.o_itl_cert_kpi {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid $itl-cert-border;
+    border-left: 4px solid $itl-cert-navy;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, .06);
+    transition: box-shadow .15s ease, transform .15s ease;
+
+    &:hover {
+        box-shadow: 0 8px 20px rgba(16, 24, 40, .10);
+        transform: translateY(-1px);
+    }
+
+    .o_itl_cert_kpi_label {
+        color: $itl-cert-muted;
+        font-size: .75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+    }
+
+    .o_itl_cert_kpi_value {
+        font-size: 1.75rem;
+        font-weight: 700;
+        line-height: 1.1;
+        color: $itl-cert-navy;
+
+        &.o_itl_cert_kpi_date {
+            font-size: 1.15rem;
+        }
+    }
+
+    .o_itl_cert_kpi_progress {
+        width: 100%;
+    }
+
+    &.o_itl_cert_kpi_success {
+        border-left-color: #12b76a;
+        .o_itl_cert_kpi_value { color: #039855; }
+    }
+
+    &.o_itl_cert_kpi_warning {
+        border-left-color: #f79009;
+        .o_itl_cert_kpi_value { color: #dc6803; }
+    }
+
+    &.o_itl_cert_kpi_danger {
+        border-left-color: #f04438;
+        background: #fef3f2;
+        .o_itl_cert_kpi_value { color: #d92d20; }
+    }
+}
+
+// KPI row: cards share the full width equally, with wide gaps
+.o_form_view .o_itl_cert_kpis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px 40px;
+    margin-left: 0;
+    margin-right: 0;
+
+    > [class*="col-"] {
+        flex: 1 1 200px;     // grow to fill the row; wrap below ~200px each
+        width: auto;
+        max-width: none;
+        padding: 0;
+    }
+}
+
+// KPI cards: label text black (values keep their colours)
+.o_form_view .o_itl_cert_kpi .o_itl_cert_kpi_label,
+.o_form_view .o_itl_cert_kpi .o_itl_cert_kpi_label .fa {
+    color: #000 !important;
+}
+
+// =========================================================================
+// Kanban card
+// =========================================================================
+.o_itl_cert_kanban .o_itl_cert_card {
+    border-left: 4px solid $itl-cert-navy;
+    border-radius: 8px;
+
+    &.o_itl_cert_card_on_track { border-left-color: #0dcaf0; }
+    &.o_itl_cert_card_complete { border-left-color: #12b76a; }
+    &.o_itl_cert_card_delay    { border-left-color: #f04438; }
+    &.o_itl_cert_card_future   { border-left-color: #f79009; }
+
+    .o_kanban_record_title {
+        color: $itl-cert-navy;
+        font-size: 1rem;
+    }
+    .o_itl_cert_chip {
+        background-color: #e6e9f4;
+        color: $itl-cert-navy;
+        font-weight: 600;
+    }
+    .o_field_progressbar {
+        display: block;
+        width: 100%;
+    }
+    .o_progressbar .o_progress {
+        flex: 1 1 auto;
+        width: auto;
+        height: 10px;
+    }
+    .o_kanban_record_bottom .badge {
+        font-weight: 600;
+    }
+}
+
+// Kanban card: larger, easier-to-read text
+.o_itl_cert_kanban .o_itl_cert_card {
+    font-size: 14px;
+    padding: 12px 14px;
+
+    .o_kanban_record_title {
+        font-size: 17px;
+        line-height: 1.3;
+    }
+    .o_kanban_record_subtitle {
+        font-size: 14.5px;
+        margin-top: 2px;
+    }
+    .badge {
+        font-size: 12.5px;
+        padding: .4em .7em;
+    }
+    .small {
+        font-size: 14px !important;
+    }
+    .o_progressbar_value,
+    .o_progressbar_value span {
+        font-size: 14px;
+        font-weight: 600;
+    }
+    .o_kanban_record_bottom .badge {
+        font-size: 13px;
+    }
+    .o_m2m_avatar, .o_avatar img {
+        width: 24px;
+        height: 24px;
+    }
+    .o_tag {
+        font-size: 13px;
+    }
+}
+
+// Column titles
+.o_itl_cert_kanban .o_kanban_header_title .o_column_title {
+    font-size: 18px !important;   // Odoo's fs-4 class forces its own size
+}

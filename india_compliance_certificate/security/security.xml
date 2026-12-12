@@ -28,6 +28,9 @@
             <field name="name">Admin</field>
             <field name="category_id" ref="india_compliance_certificate.module_category_certificate"/>
             <field name="implied_ids" eval="[(4, ref('india_compliance_certificate.group_certificate_team_lead'))]"/>
+            <!-- Without at least one member nobody can read the certificate
+                 models, so Odoo hides every menu of this app. -->
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
         </record>
 
 

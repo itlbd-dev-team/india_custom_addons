@@ -1,0 +1,265 @@
+// ITL India Theme - ITL brand colors
+// Sampled from the ITL logo (navy #252a48 on white).
+// -----------------------------------------------------------------------
+$itl-primary: #252a48;
+$itl-primary-dark: #171a30;
+$itl-primary-light: #3c4470;
+$itl-primary-soft: rgba(37, 42, 72, .08);
+$itl-primary-soft-hover: rgba(37, 42, 72, .14);
+$itl-on-primary: #ffffff;
+
+// =========================================================================
+// 1) Top header / navbar
+// =========================================================================
+// ITL hover accent, same as custom_login_page (its $itl-accent).
+$itl-hover: #e18c49;
+
+.o_main_navbar {
+    background-color: $itl-primary !important;
+    border-bottom: 1px solid $itl-primary-dark;
+
+    .o_menu_brand {
+        color: #fff !important;
+        font-weight: 600;
+    }
+
+    .o_nav_entry, .dropdown-toggle, .o_menu_sections > * > button, .o_menu_systray .o_nav_entry {
+        color: #fff !important;
+
+        &:hover, &:focus {
+            background-color: rgba(255, 255, 255, .10) !important;
+        }
+    }
+
+    .show > .dropdown-toggle, .o_menu_sections .dropdown-toggle.show {
+        background-color: rgba(255, 255, 255, .14) !important;
+    }
+}
+
+// Dropdown menus (top-bar sub-menus, filters, actions, user menu):
+// white menu with the ITL orange hover, as in custom_login_page.
+.o_web_client .dropdown-menu {
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(16, 24, 40, .18);
+    padding: 6px;
+
+    .dropdown-item {
+        border-radius: 6px;
+        color: #1d2939;
+        transition: background-color .15s ease, color .15s ease;
+
+        &:hover, &:focus, &.focus {
+            background-color: rgba($itl-hover, .10);
+            color: $itl-hover;
+        }
+
+        &.active, &:active {
+            background-color: $itl-hover;
+            color: #fff;
+        }
+    }
+
+    .dropdown-header {
+        color: $itl-hover;
+        font-weight: 700;
+    }
+}
+
+// 2) Primary buttons: see itl_buttons.scss (ITL orange, as custom_login_page)
+
+// =========================================================================
+// 3) Tree / list view
+// =========================================================================
+.o_list_view {
+    thead {
+        background-color: #eef0f6;
+
+        th {
+            color: $itl-primary;
+            font-weight: 600;
+            border-bottom: 2px solid $itl-primary;
+        }
+    }
+
+    .o_data_row:hover {
+        background-color: $itl-primary-soft;
+    }
+
+    .o_data_row.o_selected_row,
+    .o_data_row.o_data_row_selected {
+        background-color: $itl-primary-soft-hover;
+    }
+
+    .o_list_record_selector input:checked ~ * {
+        accent-color: $itl-primary;
+    }
+
+    .o_optional_columns_dropdown_toggle,
+    .o_list_table thead th.o_column_sortable:hover {
+        color: $itl-primary;
+    }
+}
+
+// =========================================================================
+// 4) Search view
+// =========================================================================
+.o_searchview {
+    border-color: $itl-primary-light !important;
+
+    &.o_focused, &:focus-within {
+        border-color: $itl-primary !important;
+        box-shadow: 0 0 0 .1rem $itl-primary-soft-hover;
+    }
+}
+
+.o_searchview_facet {
+    border: 1px solid $itl-primary;
+    border-radius: 3px;
+    overflow: hidden;
+
+    .o_searchview_facet_label {
+        background-color: $itl-primary;
+        color: #fff;
+    }
+}
+
+.o_search_panel {
+    .active, .o_search_panel_label.active {
+        color: $itl-primary;
+        font-weight: 600;
+    }
+    input[type="checkbox"]:checked, input[type="radio"]:checked {
+        accent-color: $itl-primary;
+    }
+}
+
+.o_cp_bottom_left .o_facet_values,
+.dropdown-item.selected, .dropdown-item.active {
+    color: $itl-primary;
+}
+
+// =========================================================================
+// 5) Form view - keep standard Odoo layout, tint the interactive accents
+// =========================================================================
+.o_form_view {
+    .o_input:focus, .o_input.o_input_focus {
+        border-color: $itl-primary !important;
+    }
+
+    a, .o_form_uri {
+        color: $itl-primary;
+    }
+
+    // ---- notebook / tabs: light navy bar, each tab its own box ---------
+    .o_notebook {
+        .o_notebook_headers {
+            background-color: #e6e9f4;               // slight navy blue
+            border-radius: 8px 8px 0 0;
+            border-bottom: 2px solid $itl-primary;
+            padding: 6px 8px 0;
+        }
+
+        .nav-tabs {
+            border-bottom: none;
+            background-color: transparent;
+            gap: 4px;                                // separation between tabs
+        }
+
+        .nav-link {
+            color: $itl-primary !important;
+            background-color: #d6dbee;               // each tab a bit darker than the bar
+            border: 1px solid #c2c9e2 !important;
+            border-bottom: 3px solid transparent !important;
+            border-radius: 6px 6px 0 0;
+            font-weight: 500;
+            transition: color .12s ease, border-color .12s ease, background-color .12s ease;
+
+            // hover in the ITL orange, as in custom_login_page
+            &:hover {
+                color: $itl-hover !important;
+                background-color: #fff3ea;
+                border-color: rgba($itl-hover, .45) !important;
+                border-bottom-color: $itl-hover !important;
+                cursor: pointer;
+            }
+
+            &.active {
+                color: #fff !important;
+                font-weight: 600;
+                background-color: $itl-primary;
+                border-color: $itl-primary !important;
+                border-bottom-color: $itl-hover !important;
+            }
+        }
+    }
+
+    // ---- statusbar widget: standard navy, arrows included ------------
+    // Odoo paints each arrow tip with ::after (and the thin separator with
+    // ::before), so the tips must be coloured together with the step.
+    $itl-status-bg: #e6e9f4;          // other steps: light navy
+    $itl-status-hover: #d6dbee;
+    $itl-status-sep: #ffffff;         // thin line between steps
+
+    .o_field_statusbar > .o_statusbar_status {
+        > .o_arrow_button {
+            color: $itl-primary !important;
+            background-color: $itl-status-bg !important;
+            font-weight: 500;
+
+            &:not(:first-child):after {
+                border-left-color: $itl-status-bg !important;
+            }
+            &:not(:first-child):before {
+                border-left-color: $itl-status-sep !important;
+            }
+
+            &.disabled:not(.o_arrow_button_current) {
+                color: rgba($itl-primary, .75) !important;
+            }
+
+            &:not(.disabled):not(.o_arrow_button_current):hover {
+                background-color: $itl-status-hover !important;
+                color: $itl-primary !important;
+
+                &:not(:first-child):after {
+                    border-left-color: $itl-status-hover !important;
+                }
+            }
+
+            // current step: full navy, arrow tip included
+            &.o_arrow_button_current,
+            &.o_arrow_button_current.disabled {
+                background-color: $itl-primary !important;
+                color: #fff !important;
+                font-weight: 700;
+
+                &:after, &:before {
+                    border-left-color: $itl-primary !important;
+                }
+            }
+        }
+
+        // phones: the status collapses into one dropdown button
+        > .dropdown-toggle.btn-primary,
+        > .dropdown-toggle.o_arrow_button {
+            background-color: $itl-primary !important;
+            border-color: $itl-primary !important;
+            color: #fff !important;
+        }
+    }
+
+    .o_form_statusbar {
+        border-bottom: 1px solid #dee2e6;
+    }
+}
+
+// =========================================================================
+// 6) Misc: breadcrumb + pager active accents to match
+// =========================================================================
+.o_breadcrumb .active, .breadcrumb-item.active {
+    color: $itl-primary;
+}
+.o_pager_value, .o_pager button:hover {
+    color: $itl-primary;
+}

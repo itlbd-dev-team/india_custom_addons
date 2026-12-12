@@ -6,7 +6,7 @@
 
 {
     'name': "India ITl Compliance & Certificate Module",
-    'version': '16.0.1.0',
+    'version': '16.0.1.11',
     'live_test_url': '',
     'summary': """This module assists in Tracking and mail notification for certificate expiry date""",
     'description': """ Module helps to Certificate Issue track and also update the notifincation to the users """,
@@ -25,6 +25,11 @@
         'data/auto_mail_send_process.xml',
 
     ],
+    'assets': {
+        'web.assets_backend': [
+            'india_compliance_certificate/static/src/scss/certificate_form.scss',
+        ],
+    },
     'images': ['static/description/banner.png'],
     'sequence': 1,
     "application": True,

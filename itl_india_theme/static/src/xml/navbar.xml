@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Start button: the default grid icon now opens the ITL left sidebar instead of the dropdown -->
+    <t t-name="itl_india_theme.NavBar.AppsMenu" t-inherit="web.NavBar.AppsMenu" t-inherit-mode="extension" owl="1">
+        <xpath expr="//Dropdown" position="replace">
+            <button type="button" class="o_itl_india_start_btn" title="Menu" data-hotkey="h"
+                    t-att-class="{ 'o_itl_india_start_btn_active': itlSidebar.open }"
+                    t-on-click="toggleItlSidebar">
+                <i class="oi oi-apps"/>
+            </button>
+        </xpath>
+    </t>
+
+    <!-- Sidebar drawer (rendered inside the navbar header) -->
+    <t t-name="itl_india_theme.NavBar" t-inherit="web.NavBar" t-inherit-mode="extension" owl="1">
+        <xpath expr="//nav[hasclass('o_main_navbar')]" position="after">
+            <div t-if="itlSidebar.open" class="o_itl_india_backdrop" t-on-click="closeItlSidebar"/>
+            <aside class="o_itl_india_drawer" t-att-class="{ 'o_itl_india_drawer_open': itlSidebar.open }">
+                <div class="o_itl_india_drawer_header">
+                    <div class="o_itl_india_drawer_brand">
+                        <span class="o_itl_india_drawer_mark">ITL</span>
+                        <span class="o_itl_india_drawer_title" t-esc="itlCompanyName()"/>
+                    </div>
+                    <button type="button" class="o_itl_india_drawer_close" title="Close" t-on-click="closeItlSidebar">
+                        <i class="fa fa-times"/>
+                    </button>
+                </div>
+                <div class="o_itl_india_drawer_search">
+                    <i class="fa fa-search"/>
+                    <input type="text" placeholder="Search apps..." t-att-value="itlSidebar.search"
+                           t-on-input="onItlSearch"/>
+                </div>
+                <!-- Root (app) menus only: clicking an app opens it -->
+                <ul class="o_itl_india_apps" t-if="itlSidebar.open">
+                    <t t-foreach="getItlApps()" t-as="app" t-key="app.id">
+                        <li t-att-class="{ 'o_itl_india_app': true, 'o_itl_india_app_current': itlIsCurrentApp(app) }">
+                            <div class="o_itl_india_app_row">
+                                <a href="#" class="o_itl_india_app_link" t-on-click.prevent="() => this.onItlMenuClick(app)">
+                                    <img t-att-src="itlAppIcon(app)" class="o_itl_india_app_icon" alt=""
+                                         t-on-error="onItlIconError"/>
+                                    <span class="o_itl_india_app_name" t-esc="app.name"/>
+                                </a>
+                            </div>
+                        </li>
+                    </t>
+                </ul>
+            </aside>
+        </xpath>
+    </t>
+
+</templates>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Browser tab icon shown before the web client has loaded
+         (login page, reload, upgrade screens). Odoo's default is its own logo. -->
+    <template id="itl_web_layout_favicon" inherit_id="web.layout" name="ITL favicon">
+        <xpath expr="//link[@rel='shortcut icon']" position="attributes">
+            <attribute name="t-att-href">x_icon or '/itl_india_theme/static/src/img/itl_favicon.ico'</attribute>
+        </xpath>
+        <xpath expr="//link[@rel='shortcut icon']" position="after">
+            <link rel="apple-touch-icon" href="/itl_india_theme/static/src/img/itl_favicon.png"/>
+        </xpath>
+    </template>
+</odoo>
