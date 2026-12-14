@@ -361,7 +361,7 @@
 
 
     <!-- Menu Items -->
-    <menuitem id="menu_root_certificate_module" name="ITL Compliance and social Certification" sequence="09"
+    <menuitem id="menu_root_certificate_module" name="ITL Compliance and social Certification" sequence="1"
               web_icon="india_compliance_certificate,static/description/icon.png"
               groups="india_compliance_certificate.group_normal_user"/>
     <menuitem id="menu_sub_certificate" name="Search Certificate Info"
